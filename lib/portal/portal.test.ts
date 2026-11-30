@@ -42,8 +42,8 @@ describe("field encryption", () => {
   });
 
   it("makes stable lookup hashes without revealing the value", () => {
-    expect(lookupHash(" +919744131213 ")).toBe(lookupHash("+919744131213"));
-    expect(lookupHash("+919744131213")).not.toContain("9744");
+    expect(lookupHash(" +919633677877 ")).toBe(lookupHash("+919633677877"));
+    expect(lookupHash("+919633677877")).not.toContain("9633");
   });
 });
 

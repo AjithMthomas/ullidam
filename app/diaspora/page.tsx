@@ -331,7 +331,12 @@ export default function DiasporaPage() {
           <div className="mt-9 flex justify-center">
             <DiasporaWhatsAppButton />
           </div>
-          <p className="mt-5 text-sm text-ink-3">WhatsApp {siteConfig.coordinator.display}</p>
+          <p className="mt-5 text-sm text-ink-3">
+            WhatsApp {siteConfig.coordinator.display} &middot;{" "}
+            <a href={`mailto:${siteConfig.email}`} className="underline decoration-ink-3/40 underline-offset-4 hover:text-brand">
+              {siteConfig.email}
+            </a>
+          </p>
         </Container>
       </Section>
     </>

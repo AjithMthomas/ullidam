@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LifeBuoy, MapPin, MessageCircle } from "lucide-react";
+import { LifeBuoy, Mail, MapPin, MessageCircle } from "lucide-react";
 import { SERVICE_TRACKS } from "@/data/services";
 import { CRISIS_LINES, ORGANISATION_NAV, siteConfig, type NavItem } from "@/data/site-config";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -58,6 +58,18 @@ export function Footer() {
                   <span>
                     WhatsApp coordinator
                     <span className="block whitespace-nowrap text-on-brand">{siteConfig.coordinator.display}</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="inline-flex items-start gap-3 transition-colors duration-300 hover:text-on-brand"
+                >
+                  <Mail className="mt-0.5 size-5 shrink-0" />
+                  <span>
+                    Official email
+                    <span className="block whitespace-nowrap text-on-brand">{siteConfig.email}</span>
                   </span>
                 </a>
               </li>

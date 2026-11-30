@@ -77,7 +77,7 @@ Instead of expensive database hosting, Ullidam uses **Google Sheets** as a light
 ### C. Public Booking & Client Safety
 - **Zero-Login Funnel**: Public users book in 3 clicks with no account creation. Data cached in browser `UllidamVault` (`localStorage`).
 - **Diaspora Timezone Engine**: Auto-detects browser timezone and displays dual timestamps (Visitor Local + IST) for Gulf (GST), UK (GMT), and US (EST).
-- **Dual-Slot WhatsApp Dispatch**: Dispatches to Coordinator **`+91 85909 25353`** with Primary & Backup slots.
+- **Dual-Slot WhatsApp Dispatch**: Dispatches to Coordinator **`+91 9633 677 877`** (`care@ullidam.com`) with Primary & Backup slots.
 - **Safety Quick Exit**: `ESC` key or floating shield redirects to Wikipedia Weather with history replacement.
 - **Rain Soundscape**: Web Audio API pink noise synthesizer for live relaxation (zero audio file weight).
 

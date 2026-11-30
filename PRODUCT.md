@@ -56,7 +56,7 @@ What Ullidam can claim that its neighbours (for example Koott) cannot all claim 
 
 ## Operating Context
 
-- Visitors book in about three clicks with no sign-up. The request goes by WhatsApp to the practice coordinator (+91 85909 25353) with a primary and a backup slot. Preferences stay in the browser only (`UllidamVault`, localStorage).
+- Visitors book in about three clicks with no sign-up. The request goes by WhatsApp to the practice coordinator (+91 9633 677 877 / care@ullidam.com) with a primary and a backup slot. Preferences stay in the browser only (`UllidamVault`, localStorage).
 - Sessions run on Google Meet.
 - A short triage quiz routes visitors to a track and has a safety branch for crisis.
 - Planned: Google Sheets as the operational database (bookings log, therapist schedule, confidential clinical records), and a PIN-protected counsellor portal (`/portal`) for slot management and session notes.

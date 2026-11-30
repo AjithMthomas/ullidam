@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { ButtonExternalLink } from "@/components/ui/Button";
 import type { Opening } from "@/data/careers";
+import { siteConfig } from "@/data/site-config";
 import { applicationMessage, whatsappHref } from "@/lib/whatsapp";
 
 /**
@@ -45,7 +46,13 @@ export function OpeningsList({ openings }: { openings: readonly Opening[] }) {
                 <ButtonExternalLink href={whatsappHref(applicationMessage(opening.title))}>
                   Apply on WhatsApp
                 </ButtonExternalLink>
-                <p className="text-sm text-ink-3">Share a short note about your training and experience. Our coordinator will reply.</p>
+                <p className="text-sm text-ink-3">
+                  Share a short note about your training and experience, or email your CV to{" "}
+                  <a href={`mailto:${siteConfig.email}`} className="font-medium text-brand underline decoration-brand/30 hover:decoration-brand">
+                    {siteConfig.email}
+                  </a>
+                  . Our coordinator will reply.
+                </p>
               </div>
             </div>
           </details>

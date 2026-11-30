@@ -5,16 +5,15 @@ const digitsOnly = (value: string) => value.replace(/\D/g, "");
 
 /**
  * Practice coordinator in international format without "+", as wa.me expects.
- * Temporary number (+91 97441 31213) at the user's request, 2026-11-24; the
- * spec's coordinator line is +91 85909 25353.
+ * Official WhatsApp line: +91 9633 677 877 (wa.me/919633677877).
  */
 export const COORDINATOR_WHATSAPP = digitsOnly(
-  process.env.NEXT_PUBLIC_WHATSAPP_COORDINATOR || "919744131213",
+  process.env.NEXT_PUBLIC_WHATSAPP_COORDINATOR || "919633677877",
 );
 
 function formatInternationalNumber(digits: string): string {
   if (digits.length === 12 && digits.startsWith("91")) {
-    return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+    return `+91 ${digits.slice(2, 6)} ${digits.slice(6, 9)} ${digits.slice(9)}`;
   }
   return `+${digits}`;
 }
@@ -28,11 +27,13 @@ export const siteConfig = {
   description:
     "Confidential online counselling, psychotherapy and psychiatric care for adults and couples, in Malayalam and English. Based in Kerala, available wherever you are.",
   url: process.env.NEXT_PUBLIC_APP_URL || "https://ullidam.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "care@ullidam.com",
   headquarters: "Kerala, India",
   copyrightYear: 2026,
   coordinator: {
     whatsapp: COORDINATOR_WHATSAPP,
     display: formatInternationalNumber(COORDINATOR_WHATSAPP),
+    number: "9633 677 877",
   },
   /**
    * Social profiles for the floating contact icons. Placeholders until the

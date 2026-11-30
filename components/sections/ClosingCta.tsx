@@ -40,7 +40,12 @@ export function ClosingCta({
               </ButtonLink>
             ) : null}
           </div>
-          <p className="mt-6 text-sm text-ink-3">WhatsApp {siteConfig.coordinator.display}</p>
+          <p className="mt-6 text-sm text-ink-3">
+            WhatsApp {siteConfig.coordinator.display} &middot;{" "}
+            <a href={`mailto:${siteConfig.email}`} className="underline decoration-ink-3/40 underline-offset-4 hover:text-brand">
+              {siteConfig.email}
+            </a>
+          </p>
         </div>
       </Container>
     </Section>

@@ -136,7 +136,7 @@ ULLIDAM structures its clinical care into **4 Dedicated Service Tracks**:
 * Slot matrices dynamically recalculate and display dual timestamps (Visitor Local + IST).
 
 ### Rule 4: Structured Dual-Slot WhatsApp Dispatch Funnel
-* Target Practice Coordinator: **`+91 85909 25353`** (International format: `918590925353`).
+* Target Practice Coordinator: **`+91 9633 677 877`** (International format: `919633677877`, email: `care@ullidam.com`).
 * Requires **Dual Slot Selection**: Primary Preferred Slot + Alternative Backup Slot (ensuring a 98% immediate confirmation rate without back-and-forth messaging).
 * Desktop users are presented with a high-resolution QR Code (`qrcode.react`) alongside a WhatsApp Web deep-link and an "Instant Copy" button.
 
@@ -163,7 +163,8 @@ Ullidam is deployed to **Vercel** for high availability, zero cold starts, and g
 # Public Configuration
 NEXT_PUBLIC_APP_NAME="Ullidam"
 NEXT_PUBLIC_APP_URL="https://ullidam.com"
-NEXT_PUBLIC_WHATSAPP_COORDINATOR="918590925353"
+NEXT_PUBLIC_WHATSAPP_COORDINATOR="919633677877"
+NEXT_PUBLIC_CONTACT_EMAIL="care@ullidam.com"
 
 # Google Sheets Backend Engine
 GOOGLE_SHEETS_SPREADSHEET_ID="your_google_sheet_id_here"

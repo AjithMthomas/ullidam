@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ComponentType } from "react";
+import { Mail } from "lucide-react";
 import { InstagramLogo, LinkedInLogo, WhatsAppLogo } from "@/components/ui/BrandIcons";
 import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/cn";
@@ -26,6 +27,7 @@ export function FloatingWhatsApp() {
 
   const links: ContactLink[] = [
     { key: "whatsapp", label: `WhatsApp our coordinator, ${siteConfig.coordinator.display}`, href: whatsappHref(), Icon: WhatsAppLogo },
+    { key: "email", label: `Email our care team, ${siteConfig.email}`, href: `mailto:${siteConfig.email}`, Icon: Mail },
     { key: "instagram", label: "Ullidam on Instagram", href: siteConfig.social.instagram, Icon: InstagramLogo },
     { key: "linkedin", label: "Ullidam on LinkedIn", href: siteConfig.social.linkedin, Icon: LinkedInLogo },
   ];
@@ -44,9 +46,9 @@ export function FloatingWhatsApp() {
           <li key={key}>
             <a
               href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${label} (opens in a new tab)`}
+              target={key === "email" ? undefined : "_blank"}
+              rel={key === "email" ? undefined : "noopener noreferrer"}
+              aria-label={key === "email" ? label : `${label} (opens in a new tab)`}
               className={cn(
                 "grid h-11 w-[1.625rem] place-items-center transition-[color,background-color,transform] duration-300 ease-calm lg:w-11",
                 "focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent motion-safe:hover:scale-110",
