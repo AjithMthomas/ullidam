@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/PhotoImage";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { ButtonExternalLink, ButtonLink } from "@/components/ui/Button";
 import { PHOTOS } from "@/data/photos";

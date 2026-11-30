@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "check:emoji": "node scripts/check-zero-emoji.mjs",
     "verify": "npm run check:emoji && npm run typecheck && npm run lint && npm run build",
+    "photos:blur": "node scripts/photo-blur.mjs",
     "portal:seed": "node scripts/portal-seed.mjs",
     "portal:setup-code": "node scripts/portal-setup-code.mjs",
     "test": "vitest run"

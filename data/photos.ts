@@ -5,7 +5,8 @@
  * required). They are stand-ins until the practice has its own photography;
  * the people shown are not Ullidam clients or therapists, so never caption or
  * describe them as such. To swap one, replace the file and keep its name, or
- * point `src` at a new file and update `alt` and `position`.
+ * point `src` at a new file and update `alt` and `position`. Then run
+ * `npm run photos:blur`, so its soft placeholder matches.
  *
  * `position` is the CSS object-position that keeps the subject in frame when
  * a landscape photograph is cropped into a portrait arch.

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/ui/PhotoImage";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
+import { LogoStacked } from "@/components/layout/Logo";
 import { Section } from "@/components/layout/Section";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { WhatsAppLogo } from "@/components/ui/BrandIcons";
@@ -32,12 +33,17 @@ export default function ServicesPage() {
       {/* 1. A short promise, then a way straight to each track. */}
       <Section className="pt-28 pb-14 sm:pt-32 md:pb-16 lg:pt-36 lg:pb-20">
         <Container>
-          <div className="max-w-3xl motion-safe:animate-rise">
-            <h1 className="font-display text-display text-balance text-brand">Care for whatever you are carrying.</h1>
-            <p className="mt-6 max-w-2xl text-lead text-pretty text-ink-2">
-              Counselling, psychotherapy and psychiatric care for adults and couples. Online, private, in Malayalam and English,
-              by video or audio call.
-            </p>
+          <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:justify-between md:gap-12 lg:gap-16">
+            <div className="max-w-2xl motion-safe:animate-rise">
+              <h1 className="font-display text-display text-balance text-brand">Care for whatever you are carrying.</h1>
+              <p className="mt-6 max-w-2xl text-lead text-pretty text-ink-2">
+                Counselling, psychotherapy and psychiatric care for adults and couples. Online, private, in Malayalam and English,
+                by video or audio call.
+              </p>
+            </div>
+            <div className="hidden md:flex md:shrink-0 md:items-center md:justify-center motion-safe:animate-rise">
+              <LogoStacked className="w-48 sm:w-56 lg:w-64 xl:w-72" />
+            </div>
           </div>
           <nav aria-label="Jump to a track" className="mt-10">
             <ul className="flex flex-wrap gap-2.5">

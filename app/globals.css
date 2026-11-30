@@ -594,6 +594,16 @@ html.lenis {
 /* Sharp photographs, one soft shade only where the headline sits.     */
 /* ------------------------------------------------------------------ */
 /* Soft deep-green shades only where words sit (the header at the top, the headline at the foot); the photograph stays clear. */
+/* The opening photograph's placeholder: tiny, so the browser's own smoothing is the blur. */
+.film-first-light {
+  background: var(--wide) var(--position) / cover no-repeat;
+}
+@media (max-aspect-ratio: 4/5) {
+  .film-first-light {
+    background-image: var(--portrait);
+    background-position: 50% 50%;
+  }
+}
 .film-shade {
   background:
     linear-gradient(to bottom, color-mix(in oklab, var(--theme-night) 62%, transparent) 0%, color-mix(in oklab, var(--theme-night) 28%, transparent) 15%, transparent 28%),

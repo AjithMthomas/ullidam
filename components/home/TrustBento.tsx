@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/PhotoImage";
 import { BadgeCheck, EyeOff, FlaskConical, Globe } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Section, SectionIntro } from "@/components/layout/Section";

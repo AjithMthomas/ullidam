@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/PhotoImage";
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { Eyebrow, Section } from "@/components/layout/Section";

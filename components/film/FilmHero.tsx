@@ -5,6 +5,7 @@ import { useRef, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { FILM, FILM_COPY } from "@/data/film";
+import { FILM_BLUR } from "@/data/photo-blur";
 import { PRIMARY_CTA } from "@/data/site-config";
 import { cn } from "@/lib/cn";
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
@@ -45,6 +46,20 @@ function ShotPicture({ shot, first }: { shot: (typeof FILM.shots)[number]; first
         style={{ ...style, "--position": shot.position } as CSSProperties}
       />
     </picture>
+  );
+}
+
+/** The opening photograph, softly blurred, until the real one arrives over it. */
+function FirstLight({ shot }: { shot: (typeof FILM.shots)[number] }) {
+  const wide = FILM_BLUR[shot.src];
+  const portrait = FILM_BLUR[shot.portraitSrc];
+  if (!wide || !portrait) return null;
+  return (
+    <div
+      aria-hidden="true"
+      className="film-first-light absolute inset-0"
+      style={{ "--wide": `url(${wide})`, "--portrait": `url(${portrait})`, "--position": shot.position } as CSSProperties}
+    />
   );
 }
 
@@ -174,6 +189,7 @@ export function FilmHero() {
                 )}
                 style={{ "--focus": shot.focus, "--focus-portrait": shot.portraitFocus } as CSSProperties}
               >
+                {index === 0 ? <FirstLight shot={shot} /> : null}
                 <ShotPicture shot={shot} first={index === 0} />
               </div>
             ))}

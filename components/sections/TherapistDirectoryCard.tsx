@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/PhotoImage";
 import Link from "next/link";
 import type { Route } from "next";
 import { ButtonExternalLink } from "@/components/ui/Button";
