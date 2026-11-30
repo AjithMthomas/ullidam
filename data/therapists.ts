@@ -29,9 +29,9 @@ export interface Therapist {
  */
 export const THERAPISTS: Therapist[] = [
   {
-    id: "ananya-menon",
-    slug: "dr-ananya-menon",
-    name: "Dr. Ananya Menon",
+    id: "aswathi-usha-raman",
+    slug: "dr-aswathi-usha-raman",
+    name: "Dr. Aswathi Usha Raman",
     title: "Senior Consultant Clinical Psychologist",
     license: "RCI-CRR-A84920",
     experienceYears: 11,
@@ -47,13 +47,13 @@ export const THERAPISTS: Therapist[] = [
     ],
     availabilityStatus: "open",
     nextAvailableText: "Available Today",
-    bio: "Specializing in adult individual psychotherapy, Dr. Ananya combines structured CBT with warm, culturally grounded empathy for working professionals in Kerala and the diaspora.",
+    bio: "Specializing in adult individual psychotherapy, Dr. Aswathi combines structured CBT with warm, culturally grounded empathy for working professionals in Kerala and the diaspora.",
     approach:
       "Therapy with me is a collaborative laboratory where we map cognitive triggers and build measurable behavioural resilience.",
     firstSessionGuide:
       "We map your primary distress triggers, establish safety anchors, and draft a tailored 6-week roadmap without judgment.",
     education: ["Ph.D. Clinical Psychology — NIMHANS Bangalore", "M.Sc. Clinical Psychology — Manipal Academy"],
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800",
+    image: "/photos/doctor-aswathi-usha-raman.jpg",
   },
   {
     id: "akash-mohan",

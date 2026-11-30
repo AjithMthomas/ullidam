@@ -48,6 +48,15 @@ const nextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  async redirects() {
+    return [
+      {
+        source: "/therapists/dr-ananya-menon",
+        destination: "/therapists/dr-aswathi-usha-raman",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
