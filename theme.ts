@@ -10,22 +10,26 @@
  * surface matters for anxious and low-vision readers (text needs 4.5:1).
  */
 
-/* 1. THE PALETTE: the raw colours. "Kerala Morning": still backwater, palm shade, first light. */
+/* 1. THE PALETTE: the raw colours, from the Ullidam Visual Identity (29 November 2026). */
 export const palette = {
-  /** Deep palm shade. */
-  palm: "#1F3B2D",
-  moss: "#4E6B3A",
-  sage: "#A8BD8E",
-  /** Pale new-leaf green: highlights and active fills behind dark text. */
-  newLeaf: "#D7E59B",
-  /** Morning mist: the page ground. */
-  mist: "#F4F5EF",
+  /** Primary: the signature mark. 2.6:1 on the page, so never text or a lone control edge on light. */
+  vitalLeaf: "#65AD27",
+  /** Primary: the institutional anchor. */
+  deepForest: "#05472A",
+  /** Primary: the reading canvas. */
+  softAlabaster: "#F6F7F2",
+  /** Secondary: cards, callouts and active booking slots. */
+  meadowTint: "#E4EEDB",
+  /** Secondary: framing and dividers, the one warm note. */
+  warmOat: "#D8CFC2",
+  /** Secondary: body text. */
+  deepSlate: "#212623",
   white: "#FFFFFF",
-  /** Body text. */
-  ink: "#17211B",
-  /** The one warm note: first light over the water. Thin accents only, never text. */
-  dawn: "#E2AE5C",
-  /** Functional signals: keep these recognisable whatever the palette. */
+  /** The logo's own inks and the pattern on Deep Forest, as drawn in the identity (pages 3, 4, 13). */
+  logoBlack: "#000000",
+  logoTagline: "#183D32",
+  patternLeaf: "#1E741C",
+  /** Functional signals (not in the identity): keep these recognisable whatever the palette. */
   available: "#2E7D5B",
   fillingFast: "#C27803",
   /** WhatsApp's own brand green, for the floating chat button only. */
@@ -48,43 +52,52 @@ const p = palette;
 /* 2. THE ROLES: what each colour does. Change these to re-cast the palette. */
 export const theme = {
   /** Headings, primary buttons, dark bands, the footer, the logo. */
-  primary: p.palm,
-  primaryHover: mix(p.palm, p.moss, 0.35),
-  /** Links, icons, active lines, focus rings. Passes 4.5:1 on the surface, so text is allowed. */
-  secondary: p.moss,
-  /** Secondary for small text (labels): a little deeper than moss. */
-  secondaryInk: mix(p.moss, p.palm, 0.4),
-  /** Soft backgrounds: icon wells, pills, chips. */
-  tertiary: p.sage,
-  tertiarySoft: mix(p.sage, p.white, 0.6),
-  /** New-leaf highlight: active fills behind dark text only (too pale for lines or text). */
-  highlight: p.newLeaf,
+  primary: p.deepForest,
+  primaryHover: mix(p.deepForest, p.vitalLeaf, 0.18),
+  /** The exact brand green, for the mark and decoration only (see vitalLeaf above). */
+  leaf: p.vitalLeaf,
+  /** The wordmark on light and on dark, the tagline under the primary logo, and the brand pattern. */
+  logoWord: mix(p.deepSlate, p.meadowTint, 0.28),
+  logoWordOnDark: p.meadowTint,
+  logoTagline: p.logoTagline,
+  pattern: p.patternLeaf,
+  /** Links, icons, active lines, focus rings: Vital Leaf deepened until it passes 4.5:1 as text. */
+  secondary: mix(p.vitalLeaf, p.deepForest, 0.55),
+  /** Secondary for small text (labels): a little deeper. */
+  secondaryInk: mix(p.vitalLeaf, p.deepForest, 0.75),
+  /** Soft backgrounds: portrait wells, accent pills. Text on it must be ink or primary. */
+  tertiary: mix(p.meadowTint, p.vitalLeaf, 0.55),
+  tertiarySoft: mix(p.meadowTint, p.vitalLeaf, 0.14),
+  /** Leaf highlight: active fills behind dark text only (too pale for lines or text). */
+  highlight: mix(p.meadowTint, p.vitalLeaf, 0.3),
 
   /** The page itself. */
-  surface: p.mist,
-  /** Alternate sections, so long pages breathe. */
-  surfaceMuted: mix(p.sage, p.white, 0.74),
+  surface: p.softAlabaster,
+  /** Alternate sections and quiet cards, so long pages breathe. */
+  surfaceMuted: p.meadowTint,
   /** Cards and panels that sit above the page. */
   surfaceRaised: p.white,
-  line: mix(p.sage, p.mist, 0.62),
-  lineStrong: mix(p.sage, p.palm, 0.18),
+  line: p.warmOat,
+  /** Control and chip borders: Warm Oat deepened to 3:1. */
+  lineStrong: mix(p.warmOat, p.deepSlate, 0.45),
 
   /** Text: strongest to quietest. All pass 4.5:1 on surface and surfaceMuted. */
-  ink: p.ink,
-  inkSoft: mix(p.ink, p.sage, 0.32),
-  inkMuted: mix(p.ink, p.sage, 0.45),
+  ink: p.deepSlate,
+  inkSoft: mix(p.deepSlate, p.meadowTint, 0.2),
+  inkMuted: mix(p.deepSlate, p.meadowTint, 0.28),
 
   /** Text and accents on primary or night backgrounds. */
-  onPrimary: p.mist,
-  onPrimaryMuted: mix(p.sage, p.white, 0.45),
-  accentOnDark: p.newLeaf,
+  onPrimary: p.softAlabaster,
+  onPrimaryMuted: p.meadowTint,
+  /** Vital Leaf lightened: the pure colour is only 3.9:1 on Deep Forest. */
+  accentOnDark: mix(p.vitalLeaf, p.white, 0.4),
 
   /** Darkness under text that sits over the film. */
-  night: mix(p.palm, BLACK, 0.5),
-  nightSoft: mix(p.palm, BLACK, 0.25),
+  night: mix(p.deepForest, BLACK, 0.5),
+  nightSoft: mix(p.deepForest, BLACK, 0.25),
 
-  /** First light: thin warm accents. */
-  glow: p.dawn,
+  /** Warm light and thin warm accents. */
+  glow: p.warmOat,
 
   /** Status beacons and errors. */
   statusOpen: p.available,
@@ -96,14 +109,14 @@ export const theme = {
   whatsapp: p.whatsapp,
 
   /** Shadow tint (used at low opacity). */
-  shadow: mix(p.palm, BLACK, 0.45),
+  shadow: mix(p.deepForest, BLACK, 0.45),
 
-  /** Materials of the clinician badges on the homepage. */
-  lanyard: p.palm,
-  lanyardTwist: p.moss,
+  /** Materials of the therapist badges on the homepage. */
+  lanyard: p.deepForest,
+  lanyardTwist: p.vitalLeaf,
   clipLight: p.white,
-  clipMid: p.sage,
-  clipDark: p.moss,
+  clipMid: p.warmOat,
+  clipDark: mix(p.warmOat, p.deepSlate, 0.55),
 } as const;
 
 export type ThemeRole = keyof typeof theme;

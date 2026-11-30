@@ -3,7 +3,7 @@
  *
  * Source: Pexels (pexels.com/license: free for commercial use, no attribution
  * required). They are stand-ins until the practice has its own photography;
- * the people shown are not Ullidam clients or clinicians, so never caption or
+ * the people shown are not Ullidam clients or therapists, so never caption or
  * describe them as such. To swap one, replace the file and keep its name, or
  * point `src` at a new file and update `alt` and `position`.
  *
@@ -37,11 +37,12 @@ export const PHOTOS = {
     position: "55% 50%",
     pexelsId: 4307726,
   },
-  divorce: {
-    src: "/photos/track-divorce.jpg",
-    alt: "A woman sits by a window in soft light, looking out at the city.",
-    position: "62% 50%",
-    pexelsId: 4383361,
+  /** Nobody's face: this service's photograph must never seem to identify anyone. */
+  lgbtqia: {
+    src: "/photos/track-lgbtqia.jpg",
+    alt: "An open hand resting on a pale wall, with a thin line of rainbow light across it.",
+    position: "50% 42%",
+    pexelsId: 9911959,
   },
   services: {
     src: "/photos/page-services.jpg",

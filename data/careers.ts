@@ -1,120 +1,144 @@
 /**
- * Open clinical positions on /careers. Edit, add or remove roles here; the
- * page lists whatever is in OPENINGS. No pay figures (Zero-Price standard):
- * terms are discussed with each applicant.
+ * Open positions on /careers (client content, 30 November 2026:
+ * docs/content/2026-11-30-client-content.md). Edit, add or remove roles here;
+ * the page lists whatever is in OPENING_GROUPS. No pay figures (Zero-Price
+ * standard): terms are discussed with each applicant.
  */
 export interface Opening {
   id: string;
   title: string;
-  /** Which service track or programme the role serves. */
-  area: string;
-  type: "Full-time" | "Part-time" | "Contract";
+  type: string;
   location: string;
-  experience: string;
+  /** Only where the role asks for it. */
+  experience?: string;
   summary: string;
-  responsibilities: string[];
-  requirements: string[];
+  responsibilities: readonly string[];
+  requirements: readonly string[];
 }
 
-export const OPENINGS: readonly Opening[] = [
+const TERMS = { type: "Full-time / Part-time / Freelance", location: "Hybrid" } as const;
+
+export const OPENING_GROUPS: readonly { title: string; openings: readonly Opening[] }[] = [
   {
-    id: "clinical-psychologist",
-    title: "Clinical Psychologist, Individual Therapy",
-    area: "Individual Counselling",
-    type: "Full-time",
-    location: "Remote, India",
-    experience: "2+ years",
-    summary:
-      "Provide one-to-one therapy for adults facing anxiety, low mood, burnout and life transitions, in Malayalam and English.",
-    responsibilities: [
-      "Run weekly online sessions with adult clients",
-      "Use evidence-informed approaches such as CBT and ACT",
-      "Keep clear session notes and treatment plans",
-    ],
-    requirements: [
-      "M.Phil in Clinical Psychology with RCI registration",
-      "At least 2 years of supervised adult therapy",
-      "Fluent Malayalam and English",
+    title: "Care team",
+    openings: [
+      {
+        ...TERMS,
+        id: "consultant-psychiatrist",
+        title: "Consultant Psychiatrist",
+        summary: "Provide psychiatric assessment, diagnosis, treatment and follow-up care.",
+        responsibilities: [
+          "Conduct psychiatric consultations and diagnostic evaluations",
+          "Prescribe and review medication where appropriate, following telemedicine rules for online care",
+          "Maintain clinical records, assess risk and coordinate referrals",
+        ],
+        requirements: [
+          "MD, DNB or recognised diploma in Psychiatry",
+          "Valid medical registration with the relevant qualification recognised",
+          "Fluent Malayalam and English",
+        ],
+      },
+      {
+        ...TERMS,
+        id: "clinical-psychologist",
+        title: "Clinical Psychologist, Individual Therapy",
+        experience: "2+ years",
+        summary: "Provide one-to-one therapy for adults facing anxiety, low mood, burnout and life transitions, in Malayalam and English.",
+        responsibilities: ["Conduct weekly therapy sessions with adult clients", "Keep clear session notes and treatment plans"],
+        requirements: [
+          "M.Phil in Clinical Psychology or another RCI-recognised clinical psychology qualification, with valid RCI registration",
+          "At least 2 years of supervised adult therapy",
+          "Fluent Malayalam and English",
+        ],
+      },
+      {
+        ...TERMS,
+        id: "consultant-psychologist",
+        title: "Consultant Psychologist",
+        experience: "2+ years",
+        summary: "Provide psychological counselling within your qualifications and training.",
+        responsibilities: [
+          "Conduct counselling sessions",
+          "Set goals with clients and review progress",
+          "Keep clear session notes and refer clients when needed",
+        ],
+        requirements: [
+          "Postgraduate degree in Psychology",
+          "At least 2 years of experience, including supervised counselling",
+          "Any registration required for the role",
+          "Fluent Malayalam and English",
+        ],
+      },
     ],
   },
   {
-    id: "consultant-psychiatrist",
-    title: "Consultant Psychiatrist, Tele-psychiatry",
-    area: "Psychiatric Services",
-    type: "Part-time",
-    location: "Remote, India",
-    experience: "3+ years after MD",
-    summary:
-      "Lead online psychiatric consultations: assessment, diagnosis, medication management and follow-up, alongside our psychologists.",
-    responsibilities: [
-      "Assess and diagnose adults over secure video",
-      "Prescribe and review medication within telemedicine guidelines",
-      "Coordinate care with each client's therapist",
-    ],
-    requirements: [
-      "MD or DNB in Psychiatry with valid medical council registration",
-      "At least 3 years of practice after your postgraduate degree",
-      "Fluent Malayalam and English",
-    ],
-  },
-  {
-    id: "couples-counsellor",
-    title: "Couple and Relationship Counsellor",
-    area: "Couple Counselling",
-    type: "Part-time",
-    location: "Remote, evenings IST",
-    experience: "3+ years",
-    summary:
-      "Work with engaged, married and committed couples on communication, conflict and trust, including NRI and long-distance couples.",
-    responsibilities: [
-      "Run joint and individual sessions with partners",
-      "Offer premarital counselling for engaged couples",
-      "Use structured approaches such as the Gottman Method or EFT",
-    ],
-    requirements: [
-      "Master's in Psychology or Counselling; RCI registration preferred",
-      "Training in Gottman Method, EFT or systemic therapy",
-      "At least 3 years of work with couples",
-    ],
-  },
-  {
-    id: "divorce-counsellor",
-    title: "Pre-divorce and Divorce Counsellor",
-    area: "Divorce Counselling",
-    type: "Part-time",
-    location: "Remote, India",
-    experience: "4+ years",
-    summary:
-      "Support people before, during and after separation: clarity in deciding, legal stress, co-parenting and rebuilding self-worth.",
-    responsibilities: [
-      "Guide clarity sessions for people still deciding",
-      "Support clients through proceedings and co-parenting plans",
-      "Help clients adjust and rebuild after divorce",
-    ],
-    requirements: [
-      "Master's in Clinical or Counselling Psychology",
-      "At least 4 years in marital or family counselling",
-      "Sensitivity to family and social stigma in Kerala",
-    ],
-  },
-  {
-    id: "nri-counsellor",
-    title: "Counselling Psychologist, NRI and Gulf Support",
-    area: "NRI Care",
-    type: "Contract",
-    location: "Remote, Gulf and UK hours",
-    experience: "1+ year",
-    summary:
-      "Counsel Malayalis living abroad, with sessions timed for Gulf and UK evenings and weekends.",
-    responsibilities: [
-      "Offer online counselling across time zones",
-      "Work with migration stress, loneliness and family distance",
-      "Refer to psychiatry or crisis support when needed",
-    ],
-    requirements: [
-      "Master's in Counselling or Clinical Psychology",
-      "At least 1 year of supervised counselling",
-      "Available in Gulf and UK evening hours",
+    title: "Practice team",
+    openings: [
+      {
+        ...TERMS,
+        id: "client-care-coordinator",
+        title: "Client Care Coordinator",
+        summary: "Support clients from their first enquiry through scheduling and follow-up.",
+        responsibilities: [
+          "Respond to enquiries and manage appointments",
+          "Coordinate between clients and professionals",
+          "Handle reminders, payments and feedback",
+          "Escalate urgent concerns promptly using agreed procedures",
+        ],
+        requirements: [
+          "Clear, caring communication in Malayalam and English",
+          "Strong organisational and computer skills",
+          "Ability to protect confidential information",
+        ],
+      },
+      {
+        ...TERMS,
+        id: "digital-marketing-specialist",
+        title: "Digital Marketing Specialist",
+        summary: "Help people discover our services through responsible digital marketing.",
+        responsibilities: [
+          "Plan social media, search and email campaigns",
+          "Improve website visibility through search engine optimisation (SEO)",
+          "Track campaign performance and report results",
+        ],
+        requirements: [
+          "Knowledge of digital marketing and analytics tools",
+          "Strong planning and communication skills",
+          "Commitment to honest marketing and client privacy",
+        ],
+      },
+      {
+        ...TERMS,
+        id: "website-developer",
+        title: "Website Developer",
+        summary: "Build and maintain a secure, accessible and easy-to-use website.",
+        responsibilities: [
+          "Develop and update website features",
+          "Support booking and payment systems",
+          "Fix technical issues and improve speed, security and mobile use",
+        ],
+        requirements: [
+          "Experience in web development, with examples of your work",
+          "Knowledge of front-end, back-end and database systems",
+          "Understanding of data security and privacy",
+        ],
+      },
+      {
+        ...TERMS,
+        id: "content-creator",
+        title: "Content Creator",
+        summary: "Create clear and respectful mental health content for our audience.",
+        responsibilities: [
+          "Write website, blog and social media content",
+          "Create graphics and short videos",
+          "Work with qualified professionals to review mental health information before publishing",
+        ],
+        requirements: [
+          "Strong writing skills in English and/or Malayalam",
+          "Basic design and video editing skills",
+          "A portfolio and sensitivity to mental health topics",
+        ],
+      },
     ],
   },
 ];

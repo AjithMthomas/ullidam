@@ -6,7 +6,7 @@ export const WHATSAPP_MESSAGES = {
     "Hello Ullidam, I would like to book a confidential session. Could you help me find the right therapist?",
   awareness: "Hello Ullidam, I would like to know more about your awareness programmes and workshops.",
   internships: "Hello Ullidam, I am a psychology student and would like to know about internship opportunities.",
-  careers: "Hello Ullidam, I am a mental health professional and would like to know about joining your clinical team.",
+  careers: "Hello Ullidam, I would like to know about working with Ullidam.",
   diaspora: "Hello Ullidam, I live outside India and would like to book a session in my time zone.",
 } as const;
 
@@ -58,8 +58,9 @@ export function applicationMessage(roleTitle: string): string {
   return `Hello Ullidam, I would like to apply for the ${roleTitle} opening.`;
 }
 
-export function trackRequestMessage(trackName: string): string {
-  return `Hello Ullidam, I would like to book a confidential session for ${trackName}.`;
+/** Pass a track's `messageName`, never its `name`: the chat stays on a phone others may see. */
+export function trackRequestMessage(messageName: string): string {
+  return `Hello Ullidam, I would like to book a confidential session for ${messageName}.`;
 }
 
 /**

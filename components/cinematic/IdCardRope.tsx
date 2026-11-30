@@ -6,7 +6,7 @@ import type { Route } from "next";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type RefObject } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle, Repeat2, RotateCcw, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/layout/Container";
-import { LogoMark } from "@/components/layout/Logo";
+import { LogoHorizontal } from "@/components/layout/Logo";
 import { StatusPulse } from "@/components/ui/StatusPulse";
 import type { Therapist } from "@/data/therapists";
 import type { TrackId } from "@/data/services";
@@ -228,10 +228,7 @@ function IdCard({ therapist, index, hangRef, swingRef, swings, hangEls }: IdCard
               <div className="relative mx-auto mt-3.5 h-2.5 w-14 rounded-full bg-canvas-muted shadow-[inset_0_1px_2px_color-mix(in_oklab,var(--theme-shadow)_30%,transparent)]" />
 
               <div className="relative mt-4 flex items-center justify-between px-5">
-                <span className="flex items-center gap-1.5">
-                  <LogoMark className="size-6 text-brand" />
-                  <span className="font-display text-[0.6875rem] font-medium tracking-[0.22em] text-brand">ULLIDAM</span>
-                </span>
+                <LogoHorizontal className="h-[1.625rem]" />
                 <span className="rounded-full bg-brand px-2.5 py-1 text-[0.5625rem] font-semibold tracking-[0.18em] text-on-brand uppercase">
                   Therapist
                 </span>
@@ -571,7 +568,7 @@ export function IdCardRope({ therapists, highlight = null }: { therapists: Thera
             type="button"
             onClick={() => nudge(1)}
             aria-label="More therapists"
-            className="absolute top-1/2 right-3 z-30 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-canvas/90 text-brand shadow-card backdrop-blur-md md:flex"
+            className="absolute top-1/2 right-12 z-30 hidden size-12 lg:right-16 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-canvas/90 text-brand shadow-card backdrop-blur-md md:flex"
           >
             <ChevronRight className="size-5" />
           </button>

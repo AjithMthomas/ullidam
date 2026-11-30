@@ -30,7 +30,7 @@ export function FacultySection() {
       </Container>
       <Container>
         <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface-raised px-3.5 py-1.5 text-sm text-ink-2">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-glow" />
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-line-strong" />
           Sample profiles, shown while our team&rsquo;s details are finalised
         </p>
       </Container>

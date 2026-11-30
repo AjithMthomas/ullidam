@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { LogoMark } from "@/components/layout/Logo";
+import { LogoHorizontal } from "@/components/layout/Logo";
+import { SpiralBand } from "@/components/layout/SpiralBand";
 import { DemoBanner } from "@/components/portal/DemoBanner";
 import { SignIn } from "@/components/portal/SignIn";
 import { currentClinicianId } from "@/lib/portal/auth";
@@ -19,11 +20,10 @@ export default function PortalSignInPage({ searchParams }: PageProps<"/portal">)
   return (
     <>
     <DemoBanner />
-    <div className="grid min-h-dvh place-items-center bg-canvas px-5 py-16">
+    <div className="grid min-h-[calc(100dvh-5.5rem)] place-items-center bg-canvas px-5 py-16">
       <div className="w-full max-w-3xl">
         <div className="flex items-center gap-3 text-brand">
-          <LogoMark className="size-8" />
-          <span className="font-display text-xl">Ullidam</span>
+          <LogoHorizontal className="h-9" />
           <span className="rounded-full bg-canvas-muted px-2.5 py-1 text-xs text-ink-2">Therapist portal</span>
         </div>
         <h1 className="mt-10 font-display text-headline text-balance text-brand">Welcome back.</h1>
@@ -40,6 +40,7 @@ export default function PortalSignInPage({ searchParams }: PageProps<"/portal">)
         </p>
       </div>
     </div>
+    <SpiralBand className="py-3" />
     </>
   );
 }

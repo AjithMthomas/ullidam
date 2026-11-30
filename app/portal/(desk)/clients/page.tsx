@@ -85,7 +85,9 @@ async function Clients({ searchParams }: { searchParams: PageProps<"/portal/clie
                   <span className="block font-medium text-ink-1">
                     <Sensitive>{c.alias}</Sensitive>
                   </span>
-                  <span className="block text-sm text-ink-3">{c.track}</span>
+                  <span className="block text-sm text-ink-3">
+                    <Sensitive>{c.track}</Sensitive>
+                  </span>
                 </span>
                 <span className="text-sm text-ink-2">Last: {last(c.id) ? shortDate(last(c.id)!) : "No sessions yet"}</span>
                 <span className="text-sm text-ink-2">Next: {next(c.id) ? describeSlot(next(c.id)!) : "Not booked"}</span>

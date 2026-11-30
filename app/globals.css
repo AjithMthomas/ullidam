@@ -28,6 +28,11 @@
   --color-surface-muted: var(--theme-surface-muted);
   --color-surface-raised: var(--theme-surface-raised);
   --color-glow: var(--theme-glow);
+  --color-leaf: var(--theme-leaf);
+  --color-logo-word: var(--theme-logo-word);
+  --color-logo-word-on-dark: var(--theme-logo-word-on-dark);
+  --color-logo-tagline: var(--theme-logo-tagline);
+  --color-pattern: var(--theme-pattern);
   --color-highlight: var(--theme-highlight);
   --color-whatsapp: var(--theme-whatsapp);
 

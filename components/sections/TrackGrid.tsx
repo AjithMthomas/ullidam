@@ -24,18 +24,6 @@ export function TrackCard({ track }: { track: ServiceTrack }) {
       <p className="mt-2 text-sm font-medium text-accent-ink">{track.audience}</p>
       <p className="mt-5 leading-relaxed text-pretty text-ink-2">{track.summary}</p>
 
-      {track.phases ? (
-        <ol className="mt-8 grid gap-3 sm:grid-cols-3">
-          {track.phases.map((phase) => (
-            <li key={phase.step} className="rounded-2xl bg-canvas-muted px-4 py-3.5">
-              <span className="block text-xs font-semibold tracking-[0.14em] text-accent-ink uppercase">
-                {phase.step}
-              </span>
-              <span className="mt-1 block text-sm leading-snug text-ink-2">{phase.title}</span>
-            </li>
-          ))}
-        </ol>
-      ) : (
         <ul className="mt-8 flex flex-wrap gap-2" aria-label="Common concerns">
           {track.focusAreas.slice(0, 3).map((area) => (
             <li key={area}>
@@ -43,7 +31,6 @@ export function TrackCard({ track }: { track: ServiceTrack }) {
             </li>
           ))}
         </ul>
-      )}
 
       {/* Stretched link: the whole card is one large, forgiving tap target. */}
       <Link

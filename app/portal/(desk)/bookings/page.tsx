@@ -78,7 +78,7 @@ async function Bookings({ searchParams }: { searchParams: PageProps<"/portal/boo
                       <Sensitive>{b.clientName}</Sensitive>
                     </p>
                     <p className="mt-0.5 text-sm text-ink-3">
-                      {b.track} · {b.format === "audio" ? "Audio call" : "Video"} · {b.durationMin} min
+                      <Sensitive>{b.track}</Sensitive> · {b.format === "audio" ? "Audio call" : "Video"} · {b.durationMin} min
                     </p>
                   </div>
                   <StatusBadge status={b.status === "Confirmed" && started ? "Confirmed" : b.status} />

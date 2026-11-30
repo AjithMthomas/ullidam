@@ -24,7 +24,7 @@ export const FAQ: readonly FaqItem[] = [
   {
     question: "Is everything I share confidential?",
     answer:
-      "Yes. What you share stays with your therapist. The only exception is a serious risk to your safety or someone else’s, which they explain at the start.",
+      "Yes. What you share stays with your therapist. The only exceptions are a serious risk to your safety or someone else’s, or where the law requires it, which they explain at the start.",
   },
   {
     question: "Do I need to create an account?",

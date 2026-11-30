@@ -2,25 +2,27 @@
 name: Ullidam
 description: Confidential online counselling, psychotherapy and psychiatry for Kerala and the Malayali diaspora.
 colors:
-  primary: "#1F3B2D"
-  primary-hover: "#2F4C32"
-  secondary: "#4E6B3A"
-  secondary-ink: "#3B5835"
-  tertiary: "#A8BD8E"
-  tertiary-soft: "#DCE5D2"
-  highlight: "#D7E59B"
-  surface: "#F4F5EF"
-  surface-muted: "#E8EEE2"
+  primary: "#05472A"
+  primary-hover: "#165929"
+  secondary: "#307529"
+  secondary-ink: "#1D6129"
+  tertiary: "#9ECA78"
+  tertiary-soft: "#D2E5C2"
+  highlight: "#BEDBA5"
+  surface: "#F6F7F2"
+  surface-muted: "#E4EEDB"
   surface-raised: "#FFFFFF"
-  line: "#D7E0CA"
-  line-strong: "#8FA67D"
-  ink: "#17211B"
-  ink-soft: "#455340"
-  ink-muted: "#58674F"
-  on-primary-muted: "#CFDBC1"
-  night: "#101E17"
-  night-soft: "#172C22"
-  glow: "#E2AE5C"
+  line: "#D8CFC2"
+  line-strong: "#86837A"
+  ink: "#212623"
+  ink-soft: "#484E48"
+  ink-muted: "#585E57"
+  on-primary-muted: "#E4EEDB"
+  night: "#032415"
+  night-soft: "#043520"
+  glow: "#D8CFC2"
+  leaf: "#65AD27"
+  accent-on-dark: "#A3CE7D"
   status-open: "#2E7D5B"
   status-fast: "#C27803"
   status-gone: "#858D89"
@@ -164,7 +166,7 @@ components:
 
 **Creative North Star: "Still Water at First Light"**
 
-The system is Kerala Morning: deep palm shade, moss and sage leaves, a pale mist ground, and one thin line of dawn gold. It opens on "Here, Now", sharp photographs of a sunlit morning (a forest edge, grass at ground level, a dew drop), filling the whole screen, and everything after it lives on the mist ground, as if that light opened into the page. Density is low on purpose. Each screen carries one focal point, wide margins and short copy, because the reader is often anxious.
+The colours come from the Ullidam Visual Identity (29 November 2026): Deep Forest, Vital Leaf, Soft Alabaster, Meadow Tint, Warm Oat and Deep Slate. It opens on "Here, Now", sharp photographs of a sunlit morning (a forest edge, grass at ground level, a dew drop), filling the whole screen, and everything after it lives on the mist ground, as if that light opened into the page. Density is low on purpose. Each screen carries one focal point, wide margins and short copy, because the reader is often anxious.
 
 Form is soft and generous: big 2rem frames for photographs and cards, pills for every control, hairlines rather than boxes for lists. Titles are set in Funnel Display capitals, which gives the calm palette a firm, modern voice; text is Funnel Sans. Depth comes from tonal steps between mist, paper white and palm, with soft palm-tinted shadows only on things that float or hang. Dark glass appears where text sits over moving footage. A faint film grain sits over the whole page.
 
@@ -173,7 +175,7 @@ Motion is slow and physical. The homepage film is a scroll-scrubbed scene (GSAP 
 Inner pages (services, therapists, diaspora, internships, awareness, portal) have not been redesigned in this world yet. They inherit these tokens through theme.ts and globals.css, but their compositions predate it.
 
 **Key Characteristics:**
-- Mist ground (surface) with palm green as the single strong colour; dawn gold only in thin accents.
+- Soft Alabaster ground (surface) with Deep Forest as the single strong colour; Vital Leaf for the mark and decoration; Warm Oat for dividers.
 - Funnel Display in capitals for hero, display and headline; sentence case for card titles.
 - Rounded frames (2rem), pill buttons, pill nav and pill chips; no square corners on interactive elements.
 - Dark glass only over footage; one frosted capsule header everywhere.
@@ -182,42 +184,33 @@ Inner pages (services, therapists, diaspora, internships, awareness, portal) hav
 
 ## Colors
 
-A restrained green family on a pale mist ground, with one warm note of dawn gold. All values live in `theme.ts` (palette, then roles) and reach CSS as `--theme-*` variables; Tailwind utilities map onto them in `app/globals.css`.
+The six colours of the Ullidam Visual Identity, plus shades mixed from them. All values live in `theme.ts` (palette, then roles) and reach CSS as `--theme-*` variables; Tailwind utilities map onto them in `app/globals.css`.
 
-### Primary
-- **Palm Shade** (primary): headings, primary buttons, the dark trust band, the footer, the logo, the back of the ID badge. The one strong colour on any screen.
-- **Palm Shade, Lifted** (primary-hover): hover state of primary buttons only.
+### Identity colours
+- **Deep Forest** #05472A (primary): headings, primary buttons, dark bands, the footer, the logo.
+- **Vital Leaf** #65AD27 (leaf): the mark and decoration only. It is 2.6:1 on the page and 3.9:1 on Deep Forest, so it never carries small text.
+- **Soft Alabaster** #F6F7F2 (surface): the page ground, inverse buttons, text on dark.
+- **Meadow Tint** #E4EEDB (surface-muted): alternate sections, quiet cards; secondary text on dark (on-primary-muted).
+- **Warm Oat** #D8CFC2 (line, glow): dividers, card borders, warm light in scenes.
+- **Deep Slate** #212623 (ink): body text.
 
-### Secondary
-- **Moss** (secondary): icons, the steps progress line, active step numerals, focus rings and selection tint. Passes 4.5:1 on mist, so it may carry text.
-- **Deep Moss** (secondary-ink): small secondary text, such as a track card's audience line and phase labels.
-
-### Tertiary
-- **Sage** (tertiary): soft fills such as accent pills; the mid tone of the badge clip.
-- **Sage Mist** (tertiary-soft): pill badges (therapy approaches) and soft wells.
-- **New Leaf** (highlight): the lit fill behind dark text: icon wells in glass cards, the step icon tile, the preferred-time row, avatar initials. Too pale for lines or text.
-
-### Neutral
-- **Morning Mist** (surface): the page ground, inverse buttons, text on palm and night. Also the browser theme colour.
-- **Mist, Deeper** (surface-muted): alternate sections (clinicians, triage, voices) and photo placeholders.
-- **Paper** (surface-raised): cards, chips and panels that sit above the ground; the lit nav pill.
-- **Hairline** (line) and **Hairline, Strong** (line-strong): card borders, list dividers, chip borders.
-- **Ink** (ink), **Ink Soft** (ink-soft), **Ink Muted** (ink-muted): text from strongest to quietest. All pass AA on surface and surface-muted (15.1, 7.5 and 5.5 to 1 on mist).
-- **Leaf Mist** (on-primary-muted): secondary text on palm and inside dark glass.
-- **Night** (night) and **Night, Soft** (night-soft): palm mixed toward black; the darkness of film scrims, dark glass and the dark header capsule.
-
-### Accent
-- **First Light** (glow): the dawn gold. The film's progress hairline, the sun glow and bloom at the end of the film, the small dot on the sample-profiles notice. Never text, never a fill larger than a dot or a line.
+### Shades mixed from them
+- **secondary, secondary-ink**: Vital Leaf deepened toward Deep Forest until it can be read: links, icons, focus rings, small labels.
+- **tertiary, tertiary-soft, highlight**: Meadow Tint deepened with Vital Leaf: portrait wells, pills, active fills behind dark text. Lightest to darkest is tertiary-soft, highlight, tertiary (the portal heatmap relies on the order).
+- **accent-on-dark**: Vital Leaf lightened for labels and icons on dark.
+- **line-strong**: Warm Oat deepened to 3:1 for control and chip borders.
+- **ink-soft, ink-muted**: Deep Slate softened with Meadow Tint. Both pass AA on surface and surface-muted.
+- **night, night-soft**: Deep Forest toward black, under text on the film.
 
 ### Functional
-- **Open / Filling fast / Unavailable / Danger** (status-open, status-fast, status-gone, danger): availability beacons and errors only. Keep them recognisable whatever the palette.
+- **Open / Filling fast / Unavailable / Danger**: availability beacons and errors only; not part of the identity. Keep them recognisable whatever the palette.
 
 ### Named Rules
 **The One File Rule.** Every colour comes from `theme.ts`. New colours are new roles there, published as `--theme-*` variables; never an inline hex in a component.
 
-**The Thin Gold Rule.** First Light (glow) appears as lines, dots and light, never as text or a filled surface. Its rarity is what makes the dawn read.
+**The Readable Leaf Rule.** Pure Vital Leaf is for shapes. Text uses secondary on light and accent-on-dark on dark.
 
-**The Lit Leaf Rule.** New Leaf (highlight) is a fill behind palm or ink text, never a line or text colour.
+**The Lit Leaf Rule.** Highlight is a fill behind Deep Forest or ink text, never a line or text colour.
 
 ## Typography
 
@@ -252,7 +245,7 @@ Touch targets are at least 44px: chips and the header button are 44px tall, md b
 
 ## Elevation & Depth
 
-Mostly tonal. Depth comes from stepping mist, deeper mist, paper white and palm, with hairline borders on cards. Shadows are soft, palm-tinted (`--theme-shadow`) and appear only on things that float or hang: a card on hover, the floating flow fragment, the hanging badges, the scrolled header capsule. Over footage, dark glass (night at 52% with an 18px blur) replaces shadow. A 4.5% fractal-noise grain covers the whole page for analogue warmth.
+Mostly tonal. Depth comes from stepping mist, deeper mist, white and Deep Forest, with hairline borders on cards. Shadows are soft, forest-tinted (`--theme-shadow`) and appear only on things that float or hang: a card on hover, the floating flow fragment, the hanging badges, the scrolled header capsule. Over footage, dark glass (night at 52% with an 18px blur) replaces shadow. A 4.5% fractal-noise grain covers the whole page for analogue warmth.
 
 ### Shadow Vocabulary
 - **Card** (`0 1px 2px shadow/5%, 0 10px 28px -18px shadow/26%`): primary buttons at rest, track cards on hover, the step icon tile.
@@ -274,20 +267,20 @@ Soft and large. Every interactive element is a full pill: buttons, nav links, th
 ### Buttons
 Calm, round and solid.
 - **Shape:** full pill (9999px).
-- **Primary:** palm fill, mist text, card shadow; 48px tall with 24px sides (md) or 56px with 32px sides (lg). Icons 18px after the label.
+- **Primary:** Deep Forest fill, mist text, card shadow; 48px tall with 24px sides (md) or 56px with 32px sides (lg). Icons 18px after the label.
 - **Hover / Focus:** lifts 1px and shifts to primary-hover over 300ms on the calm ease; press scales to 0.97 for 100ms. Focus shows a 2px moss outline offset 3px.
-- **Inverse:** mist fill, palm text; the main action over the film and on the dark header.
+- **Inverse:** mist fill, Deep Forest text; the main action over the film and on the dark header.
 - **Outline light:** a glassy outline for dark scenes (mist border at 30%, night at 25%, 12px blur).
-- **Secondary:** palm text inside a palm hairline at 20%, filling with sage mist on hover. **Quiet:** text only, sage mist on hover.
+- **Secondary:** Deep Forest text inside a Deep Forest hairline at 20%, filling with sage mist on hover. **Quiet:** text only, sage mist on hover.
 
 ### Chips
 - **Style:** filter chips are 44px pills, paper fill, strong hairline, ink-soft label.
-- **State:** pressed chips turn palm with mist text (`aria-pressed`); unmatched ID cards dim.
+- **State:** pressed chips turn Deep Forest with mist text (`aria-pressed`); unmatched ID cards dim.
 - **Pill badges:** non-interactive pills (sage mist or deeper mist, 6px by 14px padding) for approaches and focus areas.
 
 ### Cards / Containers
 - **Corner Style:** 2rem.
-- **Background:** paper on the mist ground; the trust band is palm with mist text, paired edge to edge with a photograph.
+- **Background:** paper on the mist ground; the trust band is Deep Forest with mist text, paired edge to edge with a photograph.
 - **Shadow Strategy:** flat with a hairline at rest; card shadow and a 2px lift on hover (track cards).
 - **Border:** 1px hairline, strengthening on hover.
 - **Internal Padding:** 32px, 40px from 768px; track cards 28px rising to 40px.
@@ -295,7 +288,7 @@ Calm, round and solid.
 
 ### Navigation
 - **Header:** fixed, three parts (logo, centred link group, Book button). At the top of a page they float apart; once scrolled they gather into one frosted pill capsule (`max-w-5xl`, 24px blur). Tone follows the section beneath (`data-header-tone`): dark glass with white text over the film, mist glass with ink text elsewhere. It hides on scroll down and returns on scroll up, unless the section asks it to stay (`data-header-stay`).
-- **Links:** 40px pills, 14px medium. A white pill slides between the hovered or current link (Motion `layoutId`, springSnappy); the lit link turns palm.
+- **Links:** 40px pills, 14px medium. A white pill slides between the hovered or current link (Motion `layoutId`, springSnappy); the lit link turns Deep Forest.
 - **Mobile:** links collapse into a menu below 1024px; the button shortens to "Book".
 
 ### The Film Frame (signature)
@@ -305,7 +298,7 @@ Three sharp 3000 px photographs (Pexels 37183183 forest edge in morning sun, 166
 Three steps on the left with a 2px line that fills in moss as you read; the current step brightens and gets `aria-current`. In the centre, a 4:5 photograph in a 2rem frame cross-fades per step, with a New Leaf icon tile overlapping its left edge and a paper "Example" fragment of the real flow floating off its lower right (float shadow). Facts and the clinician button sit on the right.
 
 ### The ID-Card Rope (signature)
-Clinician badges (17.5rem by 30rem, 1.75rem radius, badge shadow) hang from a sagging coir rope on theme-coloured metal clips, each a damped pendulum resting a few degrees off straight. They can be dragged to swing and turned over (a 700ms 3D flip) to a palm back with how the clinician works. The front carries a faint security print, an arched portrait, the registration number and a barcode drawn from it.
+Clinician badges (17.5rem by 30rem, 1.75rem radius, badge shadow) hang from a sagging coir rope on theme-coloured metal clips, each a damped pendulum resting a few degrees off straight. They can be dragged to swing and turned over (a 700ms 3D flip) to a Deep Forest back with how the clinician works. The front carries a faint security print, an arched portrait, the registration number and a barcode drawn from it.
 
 ## Do's and Don'ts
 
@@ -316,11 +309,11 @@ Clinician badges (17.5rem by 30rem, 1.75rem radius, badge shadow) hang from a sa
 - **Do** keep the opening minimal and the photograph sharp: one headline, one line, one action, and a shade only where text sits.
 - **Do** use `cubic-bezier(0.22, 1, 0.36, 1)` for CSS transitions and springCalm, springSnappy or springCinematic for Motion; keep GSAP and Lenis for scroll-scrubbed scenes.
 - **Do** give every animation a complete reduced-motion form (Motion through `<MotionProvider reducedMotion="user">`, GSAP through `MOTION_OK`).
-- **Do** use lucide-react icons at strokeWidth 1.5, in moss on light ground and new-leaf on palm.
+- **Do** use lucide-react icons at strokeWidth 1.5, in secondary on light ground and accent-on-dark on Deep Forest.
 - **Do** alternate surface and surface-muted between neighbouring sections.
 
 ### Don't:
-- **Don't** use First Light (glow) as text or as a filled surface.
+- **Don't** set text in pure Vital Leaf (leaf), or put white text on it.
 - **Don't** put a dark wash over the footage; the film stays light.
 - **Don't** use emojis, star ratings, prices or currency anywhere.
 - **Don't** add small uppercase kicker or eyebrow lines above section headings; the heading stands alone.

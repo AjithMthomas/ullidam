@@ -211,7 +211,7 @@ export default function DiasporaPage() {
               <p className="mt-4 text-pretty text-ink-2 md:text-lg">Every session in Malayalam, English or a mix.</p>
             </div>
             <p className="inline-flex items-center gap-2 self-start rounded-full border border-line-strong bg-surface-raised px-3.5 py-1.5 text-sm text-ink-2 md:self-end">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-glow" />
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-line-strong" />
               Sample profiles, shown while our team&rsquo;s details are finalised
             </p>
           </div>

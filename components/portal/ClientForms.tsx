@@ -82,7 +82,8 @@ export function ClientForm({
         </Field>
         <Field label="Track">
           <select name="track" defaultValue={d.track || tracks[0]} className={inputClass}>
-            {tracks.map((t) => (
+            {/* A client saved under a service we no longer list keeps it unless someone changes it. */}
+            {(d.track && !tracks.includes(d.track) ? [d.track, ...tracks] : tracks).map((t) => (
               <option key={t}>{t}</option>
             ))}
           </select>

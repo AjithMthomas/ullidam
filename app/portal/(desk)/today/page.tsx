@@ -91,7 +91,7 @@ async function Today() {
                         <Sensitive>{b.clientName}</Sensitive>
                       </p>
                       <p className="text-sm text-ink-3">
-                        {b.track} · {b.format === "audio" ? "Audio call" : "Video"} · {b.durationMin} min
+                        <Sensitive>{b.track}</Sensitive> · {b.format === "audio" ? "Audio call" : "Video"} · {b.durationMin} min
                         {local ? ` · ${local}` : ""}
                       </p>
                     </div>

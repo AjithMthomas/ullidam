@@ -32,7 +32,11 @@ const funnelSans = Funnel_Sans({
 const defaultTitle = `${siteConfig.name} — Online Counselling, Psychotherapy & Psychiatry`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  // Link previews need an address that is live: the configured domain, else Vercel's own production address.
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL ||
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : siteConfig.url),
+  ),
   title: { default: defaultTitle, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
   applicationName: siteConfig.name,
@@ -40,7 +44,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: siteConfig.name,
     locale: "en_IN",
-    title: defaultTitle,
+    title: `${siteConfig.name}: ${siteConfig.tagline}.`,
     description: siteConfig.description,
   },
   // Stop phones from auto-linking licence numbers or prices as phone numbers.

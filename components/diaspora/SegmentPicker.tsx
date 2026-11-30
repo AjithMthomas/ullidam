@@ -19,8 +19,8 @@ export function SegmentPicker() {
   const active = SEGMENTS.find((item) => item.id === segment);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
-      <fieldset>
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+      <fieldset className="min-w-0">
         <legend className="font-display text-title text-brand">Which sounds like you?</legend>
         <p className="mt-2 text-sm text-ink-3">Choose what fits best. You can change it any time.</p>
         <div className="mt-6 flex flex-wrap gap-2.5">

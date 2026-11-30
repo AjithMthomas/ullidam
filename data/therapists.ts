@@ -93,10 +93,10 @@ export const THERAPISTS: Therapist[] = [
     rating: 4.99,
     reviewCount: 480,
     languages: ["Malayalam", "English", "Tamil"],
-    trackFocus: ["couples", "divorce"],
+    trackFocus: ["couples"],
     specialties: [
       "Couples & Marital Therapy",
-      "Pre-Divorce & Divorce Adjustment",
+      "Separation & Rebuilding",
       "Premarital Counselling",
       "Family Conflict",
     ],
@@ -107,7 +107,7 @@ export const THERAPISTS: Therapist[] = [
     ],
     availabilityStatus: "fast",
     nextAvailableText: "Filling Fast (2 Slots Left)",
-    bio: "A veteran relationship therapist leading Ullidam’s Couple and Pre-Divorce/Divorce counselling division, helping partners de-escalate crisis and rebuild self-worth.",
+    bio: "A veteran relationship therapist leading Ullidam’s Couple and Relationship Counselling, helping partners de-escalate crisis and rebuild self-worth.",
     approach:
       "In relationship work, the dynamic itself is my focus. I illuminate toxic cycles and guide either healthy repair or compassionate separation.",
     firstSessionGuide:

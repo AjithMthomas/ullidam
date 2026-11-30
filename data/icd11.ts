@@ -29,4 +29,4 @@ export const ICD11_COMMON: readonly { code: string; label: string }[] = [
   { code: "7A00", label: "Chronic insomnia" },
 ];
 
-export const MODALITIES = ["CBT", "ACT", "DBT skills", "EFT", "Gottman Method", "MBCT", "Psychodynamic", "Supportive", "Psychoeducation", "Motivational interviewing", "EMDR", "Medication review"] as const;
+export const MODALITIES = ["CBT", "ACT", "DBT skills", "EFT", "Gestalt", "Trauma-focused", "Gottman Method", "MBCT", "Psychodynamic", "Supportive", "Psychoeducation", "Motivational interviewing", "EMDR", "Medication review"] as const;

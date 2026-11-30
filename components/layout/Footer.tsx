@@ -4,7 +4,8 @@ import { SERVICE_TRACKS } from "@/data/services";
 import { CRISIS_LINES, ORGANISATION_NAV, siteConfig, type NavItem } from "@/data/site-config";
 import { whatsappHref } from "@/lib/whatsapp";
 import { Container } from "./Container";
-import { Logo } from "./Logo";
+import { LogoStacked } from "./Logo";
+import { SpiralBand } from "./SpiralBand";
 
 const CARE_NAV: NavItem[] = SERVICE_TRACKS.map((track) => ({ label: track.navLabel, href: track.href }));
 
@@ -28,11 +29,14 @@ function FooterColumn({ title, items }: { title: string; items: readonly NavItem
 export function Footer() {
   return (
     <footer data-header-tone="dark" className="bg-brand text-on-brand">
+      <SpiralBand className="pt-5" />
       <Container className="pt-16 pb-16 sm:pt-20 md:pt-24">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))] lg:gap-16">
           <div className="sm:col-span-2 lg:col-span-1">
-            <Logo tone="inverse" />
-            <p className="mt-6 max-w-sm leading-relaxed text-pretty text-on-brand-muted">
+            <Link href="/" aria-label={`${siteConfig.name}, home`} className="inline-block rounded-lg">
+              <LogoStacked tone="inverse" className="w-44" />
+            </Link>
+            <p className="mt-8 max-w-sm leading-relaxed text-pretty text-on-brand-muted">
               Online counselling, psychotherapy and psychiatric care, in Malayalam and English.
             </p>
           </div>
@@ -98,7 +102,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-on-brand/15 pt-8 text-sm text-on-brand-muted md:flex-row md:items-center md:justify-between">
           <p>
-            &copy; {siteConfig.copyrightYear} {siteConfig.name}. {siteConfig.meaning}.
+            &copy; {siteConfig.copyrightYear} {siteConfig.name}. {siteConfig.tagline}.
           </p>
           <p className="max-w-xl text-pretty md:text-right">
             For complete privacy, browse in a private window.

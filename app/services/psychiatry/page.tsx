@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { TrackPage } from "@/components/sections/TrackPage";
+import { SERVICE_DETAILS } from "@/data/service-details";
 import { getTrack } from "@/data/services";
 
-const track = getTrack("psychiatry");
-
 export const metadata: Metadata = {
-  title: "Psychiatric Services",
-  description: track.summary,
+  title: SERVICE_DETAILS.psychiatry.metaTitle,
+  description: getTrack("psychiatry").summary,
 };
 
 export default function PsychiatryTrackPage() {

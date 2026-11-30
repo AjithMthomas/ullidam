@@ -1,12 +1,14 @@
 import { ImageResponse } from "next/og";
+import { MARK } from "@/components/layout/logo-paths";
+import { markUri } from "@/components/layout/logo-svg";
 import { theme } from "@/theme";
 
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-/** The arched doorway with its light, drawn in the current theme (see theme.ts). */
-export function BrandMark({ scale }: { scale: number }) {
-  const s = (n: number) => n * scale;
+/** The mark on Deep Forest, as the identity's app icon (page 14). */
+export function BrandMark({ scale, rounded = true }: { scale: number; rounded?: boolean }) {
+  const height = 42 * scale;
   return (
     <div
       style={{
@@ -16,14 +18,12 @@ export function BrandMark({ scale }: { scale: number }) {
         alignItems: "center",
         justifyContent: "center",
         background: theme.primary,
-        borderRadius: s(16),
+        // Phones cut the corners themselves: a rounded image would show black there.
+        borderRadius: rounded ? 16 * scale : 0,
       }}
     >
-      <svg width={s(44)} height={s(44)} viewBox="0 0 32 32">
-        <path d="M10 25V15.5a6 6 0 0 1 12 0V25" fill="none" stroke={theme.onPrimary} strokeWidth="2" strokeLinecap="round" />
-        <path d="M7.5 25h17" fill="none" stroke={theme.onPrimary} strokeWidth="2" strokeLinecap="round" />
-        <circle cx="16" cy="19" r="2.25" fill={theme.tertiary} />
-      </svg>
+      {/* eslint-disable-next-line @next/next/no-img-element -- rendered to a PNG, never in the page */}
+      <img src={markUri()} width={(height * MARK.width) / MARK.height} height={height} alt="" />
     </div>
   );
 }

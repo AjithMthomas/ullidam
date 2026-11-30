@@ -65,7 +65,7 @@ async function ClientRecord({
             <Sensitive>{client.alias}</Sensitive>
           </h1>
           <p className="mt-1 text-ink-2">
-            <Sensitive>{client.fullName}</Sensitive> · {client.track}
+            <Sensitive>{client.fullName}</Sensitive> · <Sensitive>{client.track}</Sensitive>
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -147,7 +147,7 @@ async function ClientRecord({
           <Panel title="Details">
             {editing ? (
               <ClientForm
-                tracks={SERVICE_TRACKS.map((t) => t.name)}
+                tracks={SERVICE_TRACKS.map((t) => t.recordName)}
                 clientId={clientId}
                 version={client.version}
                 today={todayIST()}

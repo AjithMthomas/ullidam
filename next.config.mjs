@@ -2,7 +2,7 @@
  * Security and privacy headers for every route.
  *
  * Referrer-Policy is "same-origin" on purpose: a visitor reading
- * /services/divorce must never leak that URL (or even our domain) to
+ * /services/lgbtqia must never leak that URL (or even our domain) to
  * WhatsApp, Wikipedia (the Quick Exit destination) or any other third party.
  */
 const securityHeaders = [
@@ -55,6 +55,8 @@ const nextConfig = {
         destination: "/therapists/dr-aswathi-usha-raman",
         permanent: true,
       },
+      // Divorce support is part of couple and relationship counselling.
+      { source: "/services/divorce", destination: "/services/couples#separation", permanent: true },
     ];
   },
 };

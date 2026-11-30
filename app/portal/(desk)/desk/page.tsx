@@ -47,7 +47,7 @@ async function Desk() {
       <PortalHeader title="Coordinator desk" lead="Log WhatsApp enquiries, confirm times with clients, and keep the team's pages current." />
 
       <Panel title="New booking request">
-        <NewBookingForm clinicians={clinicians.map((c) => ({ id: c.id, name: c.name }))} tracks={SERVICE_TRACKS.map((t) => t.name)} />
+        <NewBookingForm clinicians={clinicians.map((c) => ({ id: c.id, name: c.name }))} tracks={SERVICE_TRACKS.map((t) => t.recordName)} />
       </Panel>
 
       <Panel title={`Requests to confirm (${requests.length})`}>
@@ -61,7 +61,7 @@ async function Desk() {
                       <Sensitive>{b.clientName}</Sensitive> <span className="text-ink-3">with {nameOf.get(b.clinicianId) ?? b.clinicianId}</span>
                     </p>
                     <p className="text-sm text-ink-3">
-                      {b.track} · {b.format === "audio" ? "Audio call" : "Video"} · {b.durationMin} min
+                      <Sensitive>{b.track}</Sensitive> · {b.format === "audio" ? "Audio call" : "Video"} · {b.durationMin} min
                     </p>
                   </div>
                   <div className="flex items-center gap-2">

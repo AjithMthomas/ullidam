@@ -40,7 +40,7 @@ async function NewClient({ searchParams }: { searchParams: PageProps<"/portal/cl
       </Link>
       <PortalHeader title="Add a client" lead="Consent comes first. Everything you enter here is encrypted and only you can see it." />
       <Panel className="mt-8">
-        <ClientForm tracks={SERVICE_TRACKS.map((t) => t.name)} defaults={defaults} bookingId={bookingId || undefined} today={todayIST()} />
+        <ClientForm tracks={SERVICE_TRACKS.map((t) => t.recordName)} defaults={defaults} bookingId={bookingId || undefined} today={todayIST()} />
       </Panel>
     </div>
   );

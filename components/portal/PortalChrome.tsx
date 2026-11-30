@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useTransition, type ReactNode } from "react";
 import { Eye, EyeOff, Lock, LogOut } from "lucide-react";
 import { signOutAction, signOutEverywhereAction } from "@/app/portal/actions";
-import { LogoMark } from "@/components/layout/Logo";
+import { LogoHorizontal } from "@/components/layout/Logo";
 import { cn } from "@/lib/cn";
 import { usePortalUi } from "./PortalProvider";
 
@@ -14,8 +14,7 @@ export function TopBar() {
   return (
     <div className="sticky top-0 z-30 flex items-center gap-2 border-b border-line bg-canvas/90 px-5 py-3 backdrop-blur-md sm:px-8 lg:justify-end lg:px-12">
       <Link href="/portal/today" className="mr-auto flex min-h-11 items-center gap-2 text-brand lg:hidden">
-        <LogoMark className="size-6" />
-        <span className="font-display text-lg">Ullidam</span>
+        <LogoHorizontal className="h-7" />
         <span className="text-xs text-ink-3">Portal</span>
       </Link>
       <IconButton onClick={toggleHideNames} pressed={hideNames} label={hideNames ? "Show names" : "Hide names"}>

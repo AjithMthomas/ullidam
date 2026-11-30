@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
-import { LogoMark } from "@/components/layout/Logo";
+import { LogoHorizontal } from "@/components/layout/Logo";
 import { DemoBanner } from "@/components/portal/DemoBanner";
 import { SignOutButton, TopBar } from "@/components/portal/PortalChrome";
 import { PortalNav } from "@/components/portal/PortalNav";
@@ -20,8 +20,7 @@ export default function DeskLayout({ children }: { children: ReactNode }) {
       <div className="min-h-dvh bg-canvas lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
         <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface-raised px-4 py-6 lg:flex">
           <Link href="/portal/today" className="flex min-h-11 items-center gap-2.5 px-2 text-brand">
-            <LogoMark className="size-7" />
-            <span className="font-display text-xl">Ullidam</span>
+            <LogoHorizontal className="h-8" />
             <span className="rounded-full bg-canvas-muted px-2 py-0.5 text-[0.6875rem] text-ink-2">Portal</span>
           </Link>
           <Suspense fallback={<div className="mt-10 h-72 animate-pulse rounded-xl bg-canvas-muted" />}>

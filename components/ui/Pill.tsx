@@ -5,7 +5,7 @@ const TONES = {
   neutral: "border-line bg-canvas text-ink-2",
   muted: "border-transparent bg-canvas-muted text-ink-2",
   brand: "border-transparent bg-brand-mist text-brand",
-  accent: "border-transparent bg-accent-mist text-accent-ink",
+  accent: "border-transparent bg-accent-mist text-brand",
 } as const;
 
 interface PillProps {

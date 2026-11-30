@@ -5,7 +5,7 @@ import { Eyebrow, Section } from "@/components/layout/Section";
 import type { Photo } from "@/data/photos";
 
 interface PageHeroProps {
-  eyebrow: ReactNode;
+  eyebrow?: ReactNode;
   title: ReactNode;
   lead: ReactNode;
   /** A photograph, framed in the brand's arch beside the heading. */
@@ -19,10 +19,12 @@ export function PageHero({ eyebrow, title, lead, photo, children }: PageHeroProp
     <Section className="pt-28 sm:pt-32 md:pt-36 lg:pt-40">
       <Container className={photo ? "grid items-center gap-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20" : undefined}>
         <div className="max-w-3xl">
-          <div className="motion-safe:animate-rise">
-            <Eyebrow>{eyebrow}</Eyebrow>
-          </div>
-          <h1 className="mt-6 font-display text-display text-balance text-brand motion-safe:animate-rise [animation-delay:120ms]">
+          {eyebrow ? (
+            <div className="mb-6 motion-safe:animate-rise">
+              <Eyebrow>{eyebrow}</Eyebrow>
+            </div>
+          ) : null}
+          <h1 className="font-display text-display text-balance text-brand motion-safe:animate-rise [animation-delay:120ms]">
             {title}
           </h1>
           <p className="mt-8 max-w-2xl text-lead text-pretty text-ink-2 motion-safe:animate-rise [animation-delay:240ms]">

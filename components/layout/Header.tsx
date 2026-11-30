@@ -84,7 +84,7 @@ export function Header() {
               : "border-white/70 bg-canvas/75 shadow-[0_10px_40px_-18px_color-mix(in_oklab,var(--theme-shadow)_40%,transparent)]"),
         )}
       >
-        <Logo tone={isDark ? "inverse" : "brand"} className="shrink-0 [&_svg]:size-8" />
+        <Logo tone={isDark ? "inverse" : "brand"} className="shrink-0" />
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul

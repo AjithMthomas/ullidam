@@ -19,7 +19,7 @@ export function DiasporaClock() {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-2">
       <p className="inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-surface-raised px-4 py-2 tabular-nums">
-        <span aria-hidden="true" className="size-1.5 rounded-full bg-glow" />
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-line-strong" />
         {now === null ? (
           "Kerala time (IST)"
         ) : inIndia || !zone ? (

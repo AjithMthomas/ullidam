@@ -3,26 +3,21 @@
 import { useState } from "react";
 import { IdCardRope } from "@/components/cinematic/IdCardRope";
 import { Container } from "@/components/layout/Container";
-import type { TrackId } from "@/data/services";
+import { SERVICE_TRACKS, type TrackId } from "@/data/services";
 import type { Therapist } from "@/data/therapists";
 import { cn } from "@/lib/cn";
-
-const CHIPS: readonly { id: TrackId; label: string }[] = [
-  { id: "individual", label: "Individual" },
-  { id: "psychiatry", label: "Psychiatry" },
-  { id: "couples", label: "Couples" },
-  { id: "divorce", label: "Divorce" },
-];
 
 /** Track chips that light up the matching ID cards on the rope; the others dim. */
 export function FacultyBrowser({ therapists }: { therapists: Therapist[] }) {
   const [track, setTrack] = useState<TrackId | null>(null);
+  // Only services with a therapist on the rope: any other chip would dim every card.
+  const chips = SERVICE_TRACKS.filter(({ id }) => therapists.some((t) => t.trackFocus.includes(id)));
 
   return (
     <>
       <Container>
         <div role="group" aria-label="Highlight therapists by type of care" className="mt-10 flex flex-wrap gap-2">
-          {CHIPS.map((chip) => {
+          {chips.map((chip) => {
             const on = track === chip.id;
             return (
               <button
@@ -37,7 +32,7 @@ export function FacultyBrowser({ therapists }: { therapists: Therapist[] }) {
                     : "border-line-strong bg-surface-raised text-ink-2 hover:border-brand/40 hover:text-brand",
                 )}
               >
-                {chip.label}
+                {chip.chip}
               </button>
             );
           })}

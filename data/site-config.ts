@@ -23,7 +23,7 @@ export const siteConfig = {
   name: process.env.NEXT_PUBLIC_APP_NAME || "Ullidam",
   nameMalayalam: "",
   meaning: "The Space Within",
-  tagline: "A calm space for your mind",
+  tagline: "A space to be you",
   taglineMalayalam: "",
   description:
     "Confidential online counselling, psychotherapy and psychiatric care for adults and couples, in Malayalam and English. Based in Kerala, available wherever you are.",
@@ -87,7 +87,7 @@ export const OBJECTIVES: readonly Objective[] = [
   },
   {
     title: "Psychotherapy",
-    summary: "Evidence-informed therapy, including CBT, ACT, EFT and the Gottman Method, for lasting well-being.",
+    summary: "A structured process using approaches such as CBT, EFT, Gestalt and trauma-focused therapy.",
     href: "/services",
   },
   {

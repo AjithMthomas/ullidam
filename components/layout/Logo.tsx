@@ -2,47 +2,74 @@ import Link from "next/link";
 import type { MouseEventHandler } from "react";
 import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/cn";
+import { HORIZONTAL, MARK, STACKED, TAGLINE, WORDMARK } from "./logo-paths";
 
-/** An arched doorway with a small light inside: the space within. */
+type Tone = "brand" | "inverse";
+
+/** The mark alone (identity, page 5): a spiral resting on its line. Coloured with `className` (fill-*). */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={className}>
+    <svg viewBox={`0 0 ${MARK.width} ${MARK.height}`} aria-hidden="true" className={cn("shrink-0 fill-leaf", className)}>
+      <path d={MARK.d} />
+    </svg>
+  );
+}
+
+/** The secondary logo (page 4): mark beside wordmark. Set its height; the width follows. */
+export function LogoHorizontal({ tone = "brand", className }: { tone?: Tone; className?: string }) {
+  return (
+    <svg viewBox={`0 0 ${HORIZONTAL.width} ${HORIZONTAL.height}`} aria-hidden="true" className={cn("w-auto shrink-0", className)}>
+      <path d={MARK.d} className="fill-leaf" />
       <path
-        d="M8.5 27.5V15a7.5 7.5 0 0 1 15 0v12.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
+        d={WORDMARK.d}
+        transform={`translate(${HORIZONTAL.word.x} ${HORIZONTAL.word.y})`}
+        className={cn("transition-[fill] duration-500", tone === "inverse" ? "fill-logo-word-on-dark" : "fill-logo-word")}
       />
-      <path d="M5 27.5h22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="16" cy="19.5" r="2.25" className="fill-accent" />
+    </svg>
+  );
+}
+
+/** The primary logo (page 3): mark, wordmark and tagline, stacked. */
+export function LogoStacked({ tone = "brand", className }: { tone?: Tone; className?: string }) {
+  const inverse = tone === "inverse";
+  return (
+    <svg
+      viewBox={`0 0 ${STACKED.width} ${STACKED.height}`}
+      role="img"
+      aria-label={`${siteConfig.name}. ${siteConfig.tagline}.`}
+      className={cn("h-auto shrink-0", className)}
+    >
+      <path d={MARK.d} transform={`translate(${STACKED.mark.x} ${STACKED.mark.y})`} className="fill-leaf" />
+      <path
+        d={WORDMARK.d}
+        transform={`translate(${STACKED.word.x} ${STACKED.word.y})`}
+        className={inverse ? "fill-on-brand" : "fill-logo-word"}
+      />
+      <path
+        d={TAGLINE.d}
+        transform={`translate(${STACKED.tagline.x} ${STACKED.tagline.y})`}
+        className={inverse ? "fill-on-brand" : "fill-logo-tagline"}
+      />
     </svg>
   );
 }
 
 interface LogoProps {
-  tone?: "brand" | "inverse";
+  tone?: Tone;
   className?: string;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
+/** The site logo as a link home (header, mobile menu). */
 export function Logo({ tone = "brand", className, onClick }: LogoProps) {
-  const inverse = tone === "inverse";
   return (
     <Link
       href="/"
       onClick={onClick}
       aria-label={`${siteConfig.name}, home`}
-      className={cn("inline-flex items-center gap-3 rounded-lg", className)}
+      className={cn("inline-flex min-h-11 items-center rounded-lg", className)}
     >
-      <LogoMark className={cn("size-9 shrink-0", inverse ? "text-on-brand" : "text-brand")} />
-      <span
-        className={cn(
-          "font-display text-[1.0625rem] leading-none font-medium tracking-[0.16em] uppercase",
-          inverse ? "text-on-brand" : "text-brand",
-        )}
-      >
-        {siteConfig.name}
-      </span>
+      <LogoHorizontal tone={tone} className="h-[1.875rem] sm:h-9" />
     </Link>
   );
 }

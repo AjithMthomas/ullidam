@@ -21,8 +21,8 @@ const STEPS = [
     question: "What is weighing on you most right now?",
     options: [
       { value: "self", label: "My own thoughts and feelings", hint: "Anxiety, low mood, stress or burnout" },
-      { value: "relationship", label: "My relationship or marriage", hint: "Conflict, distance or trust" },
-      { value: "separation", label: "Separation or divorce", hint: "Deciding, going through it, or after" },
+      { value: "relationship", label: "My relationship or marriage", hint: "Conflict, distance, trust, separation or divorce" },
+      { value: "identity", label: "Identity, sexuality or gender", hint: "LGBTQIA+ affirming support" },
       { value: "medical", label: "Sleep, mood or symptoms that feel medical", hint: "Perhaps wondering about medication" },
     ],
   },
@@ -50,7 +50,7 @@ const STEPS = [
 const TRACK_FOR: Record<string, TrackId> = {
   self: "individual",
   relationship: "couples",
-  separation: "divorce",
+  identity: "lgbtqia",
   medical: "psychiatry",
 };
 
@@ -64,6 +64,7 @@ function recommend(answers: Answers) {
   const primary = TRACK_FOR[answers.concern ?? "self"] ?? "individual";
   const heavyAndLasting = answers.weight === "hard" && answers.duration !== "weeks";
   let secondary: TrackId | null = null;
+  // Never for "identity": being LGBTQIA+ must not read as needing psychiatry.
   if (primary === "individual" && heavyAndLasting) secondary = "psychiatry";
   if (primary === "psychiatry") secondary = "individual";
   return { primary, secondary };
@@ -230,7 +231,12 @@ function Result({
           : "Your first session is simply a conversation."}
       </p>
 
-      <ul className="mt-6 flex flex-col gap-2">
+      {clinicians.length === 0 ? (
+        <p className="mt-6 rounded-2xl bg-canvas-muted px-5 py-4 text-pretty text-ink-2">
+          Our coordinator will match you with the right therapist, in confidence.
+        </p>
+      ) : null}
+      <ul className="mt-6 flex flex-col gap-2 empty:hidden">
         {clinicians.map((t) => (
           <li key={t.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-canvas-muted px-5 py-3.5">
             <span>
@@ -243,7 +249,7 @@ function Result({
       </ul>
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <ButtonExternalLink href={whatsappHref(`Hello Ullidam, I would like to begin with ${track.name}.`)}>
+        <ButtonExternalLink href={whatsappHref(`Hello Ullidam, I would like to begin with ${track.messageName}.`)}>
           <MessageCircle />
           Message our coordinator
         </ButtonExternalLink>

@@ -6,8 +6,8 @@ import { PHOTOS } from "@/data/photos";
 import { siteConfig } from "@/data/site-config";
 import { LiveClocks } from "./LiveClocks";
 
-/** The charter's psychotherapy approaches (CLAUDE.md, objective 2). Only confirmed ones. */
-const MODALITIES = ["Cognitive Behavioural Therapy", "Acceptance and Commitment Therapy", "Emotion-Focused Therapy", "Gottman Method"];
+/** The approaches the client names (docs/content/2026-11-30-client-content.md). Only confirmed ones. */
+const MODALITIES = ["Cognitive Behavioural Therapy", "Emotion-Focused Therapy", "Gestalt Therapy", "Trauma-focused therapy"];
 
 /**
  * Why people trust Ullidam, without reviews: a dark band for privacy, then three

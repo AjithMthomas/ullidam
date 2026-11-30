@@ -4,7 +4,7 @@ import type { Opening } from "@/data/careers";
 import { applicationMessage, whatsappHref } from "@/lib/whatsapp";
 
 /**
- * Open positions as a short list: each role shows its title and four facts;
+ * Open positions as a short list: each role shows its title and terms;
  * opening it reveals the summary, what the work involves, what we look for,
  * and an Apply action. Native <details>, so it works without JavaScript.
  */
@@ -18,10 +18,9 @@ export function OpeningsList({ openings }: { openings: readonly Opening[] }) {
               <div className="min-w-0 flex-1">
                 <h3 className="font-display text-lg leading-snug text-balance text-brand md:text-xl">{opening.title}</h3>
                 <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-ink-3" aria-label="Role details">
-                  <li className="font-medium text-accent-ink">{opening.area}</li>
                   <li>{opening.type}</li>
                   <li>{opening.location}</li>
-                  <li>{opening.experience}</li>
+                  {opening.experience ? <li>{opening.experience}</li> : null}
                 </ul>
               </div>
               <span className="hidden text-sm font-medium text-brand sm:inline">
@@ -46,7 +45,7 @@ export function OpeningsList({ openings }: { openings: readonly Opening[] }) {
                 <ButtonExternalLink href={whatsappHref(applicationMessage(opening.title))}>
                   Apply on WhatsApp
                 </ButtonExternalLink>
-                <p className="text-sm text-ink-3">Share a short note about your training. Our coordinator will reply.</p>
+                <p className="text-sm text-ink-3">Share a short note about your training and experience. Our coordinator will reply.</p>
               </div>
             </div>
           </details>
@@ -56,10 +55,10 @@ export function OpeningsList({ openings }: { openings: readonly Opening[] }) {
   );
 }
 
-function RoleList({ title, items }: { title: string; items: string[] }) {
+function RoleList({ title, items }: { title: string; items: readonly string[] }) {
   return (
     <div>
-      <h4 className="text-xs font-semibold tracking-[0.14em] text-accent-ink uppercase">{title}</h4>
+      <h4 className="font-medium text-ink-1">{title}</h4>
       <ul className="mt-4 grid gap-2.5">
         {items.map((item) => (
           <li key={item} className="flex gap-3 text-[0.9375rem] leading-relaxed text-ink-2">

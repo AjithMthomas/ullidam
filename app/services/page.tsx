@@ -16,10 +16,10 @@ import { whatsappHref } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Counselling, psychotherapy and psychiatric care for adults and couples: individual therapy, psychiatric services, couple counselling and pre-divorce and divorce support. Online, in Malayalam and English.",
+    "Counselling, psychotherapy and psychiatric care for adults: individual therapy, psychiatric services, couple and relationship counselling, and LGBTQIA+ mental health. Online, in Malayalam and English.",
 };
 
-const anchor = (track: ServiceTrack) => `track-${track.letter.toLowerCase()}`;
+const anchor = (track: ServiceTrack) => track.id;
 
 /**
  * Services (docs/specs/services-redesign.md): what each kind of care is, the
@@ -74,19 +74,20 @@ export default function ServicesPage() {
         <Container>
           <h2 className="max-w-3xl font-display text-headline text-balance text-brand">Three kinds of care, explained.</h2>
           <p className="mt-5 max-w-2xl text-lead text-pretty text-ink-2">Many people are unsure which one they need. Here is the difference.</p>
-          <ol className="mt-12 grid gap-10 md:mt-14 md:grid-cols-3 md:gap-12">
-            {CARE_KINDS.map((kind, index) => (
+          <ul className="mt-12 grid gap-10 md:mt-14 md:grid-cols-3 md:gap-10 lg:gap-12">
+            {CARE_KINDS.map((kind) => (
               <li key={kind.title} className="border-t border-line-strong pt-6">
-                <span className="font-display text-sm text-ink-3 tabular-nums">0{index + 1}</span>
-                <h3 className="mt-2 font-display text-title text-brand">{kind.title}</h3>
+                <h3 className="font-display text-title text-brand">{kind.title}</h3>
                 <p className="mt-3 leading-relaxed text-pretty text-ink-2">{kind.body}</p>
-                <p className="mt-4 text-[0.9375rem] leading-relaxed text-pretty text-ink-2">
-                  <span className="font-medium text-ink-1">Often helps when </span>
-                  {kind.helps}
-                </p>
+                {kind.helps ? (
+                  <p className="mt-4 leading-relaxed text-pretty text-ink-2">
+                    <span className="font-medium text-ink-1">Often helps when </span>
+                    {kind.helps}
+                  </p>
+                ) : null}
               </li>
             ))}
-          </ol>
+          </ul>
           <p className="mt-12 max-w-2xl leading-relaxed text-pretty text-ink-2">
             You do not have to choose correctly. Tell us what is happening, and we will help you start in the right place.
           </p>
@@ -165,54 +166,39 @@ function TrackChapter({ track, flip, tone }: { track: ServiceTrack; flip: boolea
 
         <div>
           <p className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-full bg-brand font-display text-lg text-on-brand">{track.letter}</span>
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand font-display text-lg text-on-brand">{track.letter}</span>
             <span className="text-sm font-medium text-accent-ink">{track.audience}</span>
           </p>
           <h2 className="mt-5 font-display text-headline text-balance text-brand">{track.name}</h2>
           <p className="mt-4 max-w-xl leading-relaxed text-pretty text-ink-2">{track.summary}</p>
 
-          <h3 className="mt-8 text-sm font-medium text-ink-2">What you might be facing</h3>
+          <h3 className="mt-8 text-sm font-medium text-ink-2">{track.focusLabel}</h3>
           <ul className="mt-3 flex flex-wrap gap-2">
-            {track.focusAreas.slice(0, 5).map((area) => (
+            {track.focusAreas.map((area) => (
               <li key={area}>
-                <Pill tone="muted">{area}</Pill>
+                <Pill tone={tone === "muted" ? "brand" : "muted"}>{area}</Pill>
               </li>
             ))}
           </ul>
 
-          {track.phases ? (
-            <>
-              <h3 className="mt-8 text-sm font-medium text-ink-2">Support at every stage</h3>
-              <ol className="mt-3 grid gap-3 sm:grid-cols-3">
-                {track.phases.map((phase) => (
-                  <li key={phase.step} className="rounded-2xl bg-surface-raised px-4 py-3.5 ring-1 ring-line">
-                    <span className="block text-xs font-semibold tracking-[0.14em] text-accent-ink uppercase">{phase.step}</span>
-                    <span className="mt-1 block text-sm leading-snug text-ink-1">{phase.title}</span>
-                  </li>
-                ))}
-              </ol>
-            </>
-          ) : (
-            <>
-              <h3 className="mt-8 text-sm font-medium text-ink-2">What we offer</h3>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                {track.offerings.map((offering) => (
-                  <li key={offering.title} className="flex gap-3 text-[0.9375rem] leading-snug text-ink-1">
-                    <span aria-hidden="true" className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-tertiary" />
-                    {offering.title}
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
+          <h3 className="mt-8 text-sm font-medium text-ink-2">{track.list.label}</h3>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {track.list.items.map((item) => (
+              <li key={item} className="flex gap-3 text-[0.9375rem] leading-snug text-ink-1">
+                <span aria-hidden="true" className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-tertiary" />
+                {item}
+              </li>
+            ))}
+          </ul>
 
           {track.id === "psychiatry" ? (
-            <p className="mt-6 text-sm leading-relaxed text-ink-3">Medication, if needed, is prescribed and reviewed by a psychiatrist.</p>
+            <p className="mt-6 text-sm leading-relaxed text-ink-3">Medication isn’t necessary for everyone. If needed, it is prescribed and reviewed by a psychiatrist.</p>
           ) : null}
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <ButtonLink href={track.href} size="lg">
-              Explore Track {track.letter}
+              Read more
+              <span className="sr-only">about {track.name}</span>
               <ArrowRight />
             </ButtonLink>
             <ButtonExternalLink href={whatsappHref()} variant="secondary" size="lg">
