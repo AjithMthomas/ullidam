@@ -27,11 +27,11 @@ export interface Segment {
 export const SEGMENTS: readonly Segment[] = [
   {
     id: "gulf",
-    label: "Working in the Gulf",
+    label: "Working abroad",
     lines: ["I send money home every month. No one asks how I am.", "Long shifts, a shared room, and nowhere private to let it out."],
     help: "Space to put the weight down for an hour, in Malayalam, with someone who knows the life.",
     track: { name: "Individual counselling", href: "/services/individual" },
-    opener: "I live and work in the Gulf",
+    opener: "I live and work abroad",
   },
   {
     id: "student",
@@ -162,7 +162,7 @@ export const NRI_FAQS = [
   },
   {
     q: "Will my family in Kerala find out?",
-    a: "Your sessions are confidential. We never contact your family without your consent; the only exception is a serious risk to your safety or someone else's.",
+    a: "Your sessions are confidential. We never contact your family without your consent; the only exceptions are a serious risk to your safety or someone else's, or where the law requires it.",
   },
   {
     q: "Can I speak Malayalam, English or a mix?",
