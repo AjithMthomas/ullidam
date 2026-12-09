@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { patternRowUri, stackedOnDarkUri } from "@/components/layout/logo-svg";
-import { STACKED } from "@/components/layout/logo-paths";
+import { STACKED_TAGLINE as STACKED } from "@/components/layout/logo-paths";
 import { siteConfig } from "@/data/site-config";
 import { theme } from "@/theme";
 

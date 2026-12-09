@@ -74,8 +74,8 @@ function usePastLanding(pathname: string) {
     let frame = 0;
     const check = () => {
       frame = 0;
-      // The homepage film is pinned, so its host (pin spacer included) is the landing.
-      const landing = document.querySelector(".film-host");
+      // The homepage opening is the landing.
+      const landing = document.querySelector(".landing-host");
       const next = landing
         ? landing.getBoundingClientRect().bottom < window.innerHeight * 0.5
         : window.scrollY > window.innerHeight * 0.8;

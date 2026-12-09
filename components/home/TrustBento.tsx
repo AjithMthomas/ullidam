@@ -26,7 +26,7 @@ export function TrustBento() {
         <article className="mt-14 grid overflow-hidden rounded-[2rem] bg-brand text-on-brand md:mt-16 md:grid-cols-2">
           <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-14">
             <EyeOff className="size-6 text-accent-on-dark" />
-            <h3 className="mt-6 font-display text-headline text-balance uppercase">
+            <h3 className="mt-6 font-display text-headline text-balance">
               No waiting rooms. No logins. No one else needs to know.
             </h3>
             <p className="mt-5 max-w-md text-lead text-pretty text-on-brand-muted">{siteConfig.confidentialityPromise}</p>

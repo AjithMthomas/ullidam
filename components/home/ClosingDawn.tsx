@@ -26,7 +26,7 @@ export function ClosingDawn() {
           className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--theme-surface)_94%,transparent)_0%,color-mix(in_oklab,var(--theme-surface)_86%,transparent)_58%,color-mix(in_oklab,var(--theme-surface)_40%,transparent)_80%,transparent_94%)]"
         />
         <div className="reveal mx-auto flex max-w-3xl flex-col items-center px-6 pt-20 text-center md:pt-28">
-          <h2 id="closing-title" className="font-display text-hero text-balance text-brand uppercase">
+          <h2 id="closing-title" className="font-display text-hero text-balance text-brand">
             Whenever you are ready, we are here.
           </h2>
           <p className="mt-6 max-w-xl text-lead text-pretty text-ink-2">{siteConfig.confidentialityPromise}</p>

@@ -25,9 +25,10 @@ import { MobileMenu } from "./MobileMenu";
 export function Header() {
   const [hidden, setHidden] = useState(false);
   const [compact, setCompact] = useState(false);
-  const [tone, setTone] = useState<"light" | "dark">("light");
-  const [hovered, setHovered] = useState<string | null>(null);
   const pathname = usePathname();
+  // The homepage opens on a dark photograph: start dark there, so the first paint already matches.
+  const [tone, setTone] = useState<"light" | "dark">(pathname === "/" ? "dark" : "light");
+  const [hovered, setHovered] = useState<string | null>(null);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -77,7 +78,8 @@ export function Header() {
           "pointer-events-auto mx-auto flex w-full items-center justify-between gap-3 rounded-full border transition-[max-width,padding,background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-calm",
           compact
             ? "max-w-5xl py-1.5 pr-1.5 pl-4 backdrop-blur-2xl backdrop-saturate-150 md:pl-5"
-            : "max-w-7xl border-transparent bg-transparent px-2 py-1 sm:px-4 md:px-7 lg:px-10",
+            // Resting: aligned with the page content column (Container), as in the landing design.
+            : "max-w-6xl border-transparent bg-transparent px-2 py-1 sm:px-4 md:px-6 lg:px-12",
           compact &&
             (isDark
               ? "border-white/12 bg-night/55 shadow-[0_10px_40px_-16px_rgb(0_0_0/0.6)]"
@@ -117,7 +119,7 @@ export function Header() {
                     onFocus={() => setHovered(item.href)}
                     onBlur={() => setHovered(null)}
                     className={cn(
-                      "relative z-10 inline-flex h-10 items-center rounded-full px-4 text-sm font-medium transition-colors duration-300",
+                      "relative z-10 inline-flex h-9 items-center rounded-full px-3.5 text-[0.8125rem] font-medium transition-colors duration-300",
                       isLit ? "text-brand" : isDark ? "text-white/85 hover:text-white" : "text-ink-2 hover:text-brand",
                     )}
                   >
@@ -141,7 +143,7 @@ export function Header() {
           <ButtonLink
             href={PRIMARY_CTA.href}
             variant={isDark ? "inverse" : "primary"}
-            className="h-11 px-4 text-sm shadow-none sm:px-5"
+            className="h-11 px-4 text-[0.8125rem] shadow-none sm:px-5"
           >
             <span className="sm:hidden">Book</span>
             <span className="hidden sm:inline">{PRIMARY_CTA.label}</span>

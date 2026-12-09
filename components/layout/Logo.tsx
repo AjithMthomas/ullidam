@@ -2,55 +2,49 @@ import Link from "next/link";
 import type { MouseEventHandler } from "react";
 import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/cn";
-import { HORIZONTAL, MARK, STACKED, TAGLINE, WORDMARK } from "./logo-paths";
+import { HORIZONTAL, HORIZONTAL_TAGLINE, MARK, STACKED, STACKED_TAGLINE } from "./logo-paths";
 
 type Tone = "brand" | "inverse";
+type Lockup = { viewBox: string; mark: string; text: string };
 
-/** The mark alone (identity, page 5): a spiral resting on its line. Coloured with `className` (fill-*). */
-export function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox={`0 0 ${MARK.width} ${MARK.height}`} aria-hidden="true" className={cn("shrink-0 fill-leaf", className)}>
-      <path d={MARK.d} />
-    </svg>
-  );
-}
-
-/** The secondary logo (page 4): mark beside wordmark. Set its height; the width follows. */
-export function LogoHorizontal({ tone = "brand", className }: { tone?: Tone; className?: string }) {
-  return (
-    <svg viewBox={`0 0 ${HORIZONTAL.width} ${HORIZONTAL.height}`} aria-hidden="true" className={cn("w-auto shrink-0", className)}>
-      <path d={MARK.d} className="fill-leaf" />
-      <path
-        d={WORDMARK.d}
-        transform={`translate(${HORIZONTAL.word.x} ${HORIZONTAL.word.y})`}
-        className={cn("transition-[fill] duration-500", tone === "inverse" ? "fill-logo-word-on-dark" : "fill-logo-word")}
-      />
-    </svg>
-  );
-}
-
-/** The primary logo (page 3): mark, wordmark and tagline, stacked. */
-export function LogoStacked({ tone = "brand", className }: { tone?: Tone; className?: string }) {
-  const inverse = tone === "inverse";
+/** One lockup from the official bundle: the mark in Vital Leaf, the words in ink (or alabaster on dark). */
+function LogoSvg({ lockup, tone, className, label }: { lockup: Lockup; tone: Tone; className?: string; label?: string }) {
   return (
     <svg
-      viewBox={`0 0 ${STACKED.width} ${STACKED.height}`}
-      role="img"
-      aria-label={`${siteConfig.name}. ${siteConfig.tagline}.`}
-      className={cn("h-auto shrink-0", className)}
+      viewBox={lockup.viewBox}
+      className={cn("shrink-0", className)}
+      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
     >
-      <path d={MARK.d} transform={`translate(${STACKED.mark.x} ${STACKED.mark.y})`} className="fill-leaf" />
-      <path
-        d={WORDMARK.d}
-        transform={`translate(${STACKED.word.x} ${STACKED.word.y})`}
-        className={inverse ? "fill-on-brand" : "fill-logo-word"}
-      />
-      <path
-        d={TAGLINE.d}
-        transform={`translate(${STACKED.tagline.x} ${STACKED.tagline.y})`}
-        className={inverse ? "fill-on-brand" : "fill-logo-tagline"}
-      />
+      <path d={lockup.mark} className="fill-leaf" />
+      {lockup.text ? (
+        <path
+          d={lockup.text}
+          className={cn("transition-[fill] duration-500", tone === "inverse" ? "fill-logo-word-on-dark" : "fill-logo-word")}
+        />
+      ) : null}
     </svg>
+  );
+}
+
+/** The mark alone (bundle 1). */
+export function LogoMark({ className }: { className?: string }) {
+  return <LogoSvg lockup={MARK} tone="brand" className={className} />;
+}
+
+/** Mark beside the wordmark (bundle 11 / 12), optionally with the tagline (9 / 10). Set its height. */
+export function LogoHorizontal({ tone = "brand", tagline = false, className }: { tone?: Tone; tagline?: boolean; className?: string }) {
+  return <LogoSvg lockup={tagline ? HORIZONTAL_TAGLINE : HORIZONTAL} tone={tone} className={cn("w-auto", className)} />;
+}
+
+/** Mark over the wordmark (bundle 5 / 6), with the tagline by default (7 / 8). Set its width. */
+export function LogoStacked({ tone = "brand", tagline = true, className }: { tone?: Tone; tagline?: boolean; className?: string }) {
+  return (
+    <LogoSvg
+      lockup={tagline ? STACKED_TAGLINE : STACKED}
+      tone={tone}
+      className={cn("h-auto", className)}
+      label={tagline ? `${siteConfig.name}. ${siteConfig.tagline}.` : siteConfig.name}
+    />
   );
 }
 
@@ -69,7 +63,7 @@ export function Logo({ tone = "brand", className, onClick }: LogoProps) {
       aria-label={`${siteConfig.name}, home`}
       className={cn("inline-flex min-h-11 items-center rounded-lg", className)}
     >
-      <LogoHorizontal tone={tone} className="h-[1.875rem] sm:h-9" />
+      <LogoHorizontal tone={tone} className="h-[1.75rem] sm:h-[1.875rem]" />
     </Link>
   );
 }

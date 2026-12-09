@@ -16,7 +16,7 @@ export function TrackShowcase() {
     <Section id="services" className="lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-14 xl:py-16">
       <Container className="max-w-7xl">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:items-end lg:gap-16">
-          <h2 className="font-display text-headline text-balance text-brand uppercase">Four tracks of care</h2>
+          <h2 className="font-display text-headline text-balance text-brand">Four tracks of care</h2>
           <div>
             <p className="text-lead text-pretty text-ink-2">
               Whatever you are carrying, there is a clear place to begin. Our coordinator can always guide you.

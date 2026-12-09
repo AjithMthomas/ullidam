@@ -25,9 +25,7 @@ export const palette = {
   /** Secondary: body text. */
   deepSlate: "#212623",
   white: "#FFFFFF",
-  /** The logo's own inks and the pattern on Deep Forest, as drawn in the identity (pages 3, 4, 13). */
-  logoBlack: "#000000",
-  logoTagline: "#183D32",
+  /** The brand pattern on Deep Forest, as drawn in the identity (page 13). */
   patternLeaf: "#1E741C",
   /** Functional signals (not in the identity): keep these recognisable whatever the palette. */
   available: "#2E7D5B",
@@ -57,9 +55,9 @@ export const theme = {
   /** The exact brand green, for the mark and decoration only (see vitalLeaf above). */
   leaf: p.vitalLeaf,
   /** The wordmark on light and on dark, the tagline under the primary logo, and the brand pattern. */
-  logoWord: mix(p.deepSlate, p.meadowTint, 0.28),
-  logoWordOnDark: p.meadowTint,
-  logoTagline: p.logoTagline,
+  logoWord: p.deepSlate,
+  logoWordOnDark: p.softAlabaster,
+  logoTagline: p.deepSlate,
   pattern: p.patternLeaf,
   /** Links, icons, active lines, focus rings: Vital Leaf deepened until it passes 4.5:1 as text. */
   secondary: mix(p.vitalLeaf, p.deepForest, 0.55),

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
 
+/** The portal keeps its own type (Funnel Display and Funnel Sans); the public site uses Fraunces and Inter. */
 export default function PortalLayout({ children }: LayoutProps<"/portal">) {
-  return children;
+  return <div className="portal-type">{children}</div>;
 }

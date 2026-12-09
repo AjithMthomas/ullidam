@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Funnel_Display, Funnel_Sans } from "next/font/google";
+import { Fraunces, Funnel_Display, Funnel_Sans, Inter } from "next/font/google";
 import { CrisisRibbon } from "@/components/layout/CrisisRibbon";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Footer } from "@/components/layout/Footer";
@@ -15,8 +15,22 @@ import { theme, themeCss } from "@/theme";
 import "./globals.css";
 
 // Fonts are self-hosted by next/font: no request ever reaches Google from a
-// visitor's browser, which also keeps the visit private. One family pair,
-// both variable: Funnel Display for titles (set in capitals), Funnel Sans for text.
+// visitor's browser, which also keeps the visit private. The public site uses
+// the identity's pair (Fraunces for headings, Inter for text); the clinician
+// portal keeps Funnel Display and Funnel Sans (app/portal/layout.tsx).
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  axes: ["opsz", "SOFT"],
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
 const funnelDisplay = Funnel_Display({
   subsets: ["latin"],
   variable: "--font-funnel-display",
@@ -61,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-IN"
       data-scroll-behavior="smooth"
-      className={`${funnelDisplay.variable} ${funnelSans.variable}`}
+      className={`${fraunces.variable} ${inter.variable} ${funnelDisplay.variable} ${funnelSans.variable}`}
     >
       <head>
         {/* Every colour on the site, from theme.ts. Inline, so nothing paints before the theme is known. */}

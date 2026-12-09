@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { IdCardRope } from "@/components/cinematic/IdCardRope";
+import { FacultyCards } from "./FacultyCards";
 import { Container } from "@/components/layout/Container";
 import { SERVICE_TRACKS, type TrackId } from "@/data/services";
 import type { Therapist } from "@/data/therapists";
 import { cn } from "@/lib/cn";
 
-/** Track chips that light up the matching ID cards on the rope; the others dim. */
+/** Service chips that light up the matching therapist cards; the others dim. */
 export function FacultyBrowser({ therapists }: { therapists: Therapist[] }) {
   const [track, setTrack] = useState<TrackId | null>(null);
   // Only services with a therapist on the rope: any other chip would dim every card.
@@ -38,9 +38,15 @@ export function FacultyBrowser({ therapists }: { therapists: Therapist[] }) {
           })}
         </div>
       </Container>
-      <div className="mt-6 md:mt-8">
-        <IdCardRope therapists={therapists} highlight={track} />
-      </div>
+      <Container className="mt-8 md:mt-10">
+        {/* Says what the filter did, for people who cannot see the cards dim. */}
+        <p aria-live="polite" className="sr-only">
+          {track
+            ? `${therapists.filter((t) => t.trackFocus.includes(track)).length} of ${therapists.length} therapists offer this service.`
+            : ""}
+        </p>
+        <FacultyCards therapists={therapists} highlight={track} />
+      </Container>
     </>
   );
 }

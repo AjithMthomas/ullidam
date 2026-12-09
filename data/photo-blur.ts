@@ -25,6 +25,6 @@ export const PHOTO_BLUR: Readonly<Record<string, string>> = {
 
 /** The homepage opening's first photograph, wide and portrait. */
 export const FILM_BLUR: Readonly<Record<string, string>> = {
-  "/photos/hero-forest-light-portrait.jpg": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAQBgCdASoUACQAPt1Wp00opCOiMBVdURAbiUAWo25Y3UYqNGdkcvk0eQsvsENqRVxpqh2wBXno+AAA+FoxzevauUNBhpRuDFKKc5Bofr7rLcxGCka+h+fuvxSry+f0mE1uZGBUZHETyscVGHh5uX94EudA8XVdXaSxY64nF1hfZ5Jvhk0gDJP8XXqr4bVZWnY/SRlLsB9AHBG353ZFZ9MIiaRXtA6OTlrZ2HCMAAA=",
-  "/photos/hero-forest-light.jpg": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBACdASogABMAPtVWo0yoJKMiMAwBABqJZgCxHw6A9pJwTkS/xN6W2ZgZgAD+YP5MwD06gtq4iZTCqIaNyUp/nVfFhlYFQoKOXm2q/snTmBRV7xyrSn6tEIdDKVJ/G1FQ23PhDffJmArcupLIsNkBXZYIVqwoisWanS/T1S+jTNG7KUjyk/4St/QZmQNF6dijo6SDAAA=",
+  "/photos/hero-rest-portrait.jpg": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADQBACdASoUACAAPtFYpUyoJSOiMAwBABoJQBibMX1b7xTaZ68+E17i6QndmeQWQAD+7pSR1DErH0XUgcrPLREOxPJ14ZbaOLEZordDzC8T/zBqt56jILLIb0nr5voSJbbUqIW0hcZHMzWcXoL4nbpIrioDIBtpsWj06w1uyA7k7y54ZQK8l6Vch5YBPLHsPiP+dCoDvQXZerAfq9wpmNvPdqNCbDYrcAAAAA==",
+  "/photos/hero-rest.jpg": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASogABIAPt1WqEyoqSQiMBgMASAbiWcAwzQ6+OXYGQvjse2AAAD+8n35JrP58rVoYu+chTJSvoJW7Ip/B8bICXYJykpZbrlQ286PJdKgyDLp//eKoofyAAAA",
 };

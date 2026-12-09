@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
-import { MARK } from "@/components/layout/logo-paths";
-import { markUri } from "@/components/layout/logo-svg";
+import { HORIZONTAL } from "@/components/layout/logo-paths";
+import { horizontalOnDarkUri } from "@/components/layout/logo-svg";
 import { theme } from "@/theme";
 
 // The WhatsApp / social link preview for /diaspora. Most people abroad will
@@ -26,10 +26,9 @@ export default function Image() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 30, letterSpacing: 6 }}>
+        <div style={{ display: "flex" }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- rendered to a PNG, never in the page */}
-          <img src={markUri()} width={Math.round((56 * MARK.width) / MARK.height)} height={56} alt="" />
-          ULLIDAM
+          <img src={horizontalOnDarkUri()} width={Math.round((56 * HORIZONTAL.width) / HORIZONTAL.height)} height={56} alt="" />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ fontSize: 76, lineHeight: 1.05, maxWidth: 900 }}>A space to talk, in Malayalam.</div>

@@ -49,12 +49,12 @@ interface SectionIntroProps {
   className?: string;
 }
 
-/** Heading (set in capitals, written in sentence case) and a short lead, held to reading width. */
+/** Heading (sentence case, Fraunces) and a short lead, held to reading width. */
 export function SectionIntro({ eyebrow, title, lead, align = "start", className }: SectionIntroProps) {
   return (
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow ? <Eyebrow className="mb-5">{eyebrow}</Eyebrow> : null}
-      <h2 className="font-display text-headline text-balance text-brand uppercase">{title}</h2>
+      <h2 className="font-display text-headline text-balance text-brand">{title}</h2>
       {lead ? <p className="mt-6 text-lead text-pretty text-ink-2">{lead}</p> : null}
     </div>
   );

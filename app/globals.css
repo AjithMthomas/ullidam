@@ -237,20 +237,36 @@
 }
 
 /*
- * Font stacks. next/font sets the --font-* variables on <html>. The site is
- * English-only, so no Malayalam faces are loaded.
+ * Font stacks. next/font sets the --font-* variables on <html>. The public
+ * site uses the identity's pair: Fraunces for headings, Inter for text. The
+ * clinician portal swaps back to Funnel (.portal-type, app/portal/layout.tsx).
+ * Not "inline", so a section can swap the pair. English-only: no Malayalam faces.
  */
-@theme inline {
-  --font-display: var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
+@theme {
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   :root {
     color-scheme: light;
   }
-  /* Funnel Display reads best at 500 for titles. */
+  /* Fraunces: regular for small titles, lighter and softer for the large ones (the landing design). */
   .font-display {
+    font-weight: 400;
+  }
+  .font-display:is(.text-hero, .text-display, .text-headline) {
+    font-weight: 340;
+  }
+
+  /* The clinician portal keeps its own type. */
+  .portal-type {
+    --font-display: var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans);
+  }
+  .portal-type .font-display,
+  .portal-type .font-display:is(.text-hero, .text-display, .text-headline) {
     font-weight: 500;
   }
 
@@ -590,52 +606,74 @@ html.lenis {
 }
 
 /* ------------------------------------------------------------------ */
-/* "Into the Light": the homepage opening (components/film/FilmHero).  */
-/* Sharp photographs, one soft shade only where the headline sits.     */
+/* Therapist cards that turn over (components/home/FacultyCards).      */
+/* Both faces share one grid cell, so the taller one sets the height.  */
 /* ------------------------------------------------------------------ */
-/* Soft deep-green shades only where words sit (the header at the top, the headline at the foot); the photograph stays clear. */
-/* The opening photograph's placeholder: tiny, so the browser's own smoothing is the blur. */
-.film-first-light {
+.flip-card {
+  perspective: 1600px;
+}
+.flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease-calm);
+}
+.flip-inner > * {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+  visibility: hidden;
+  transition: visibility 0s linear 0.35s;
+}
+.flip-card[data-flipped="true"] .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-card[data-flipped="true"] .flip-back {
+  visibility: visible;
+  transition-delay: 0s;
+}
+/* Turned by hover, the back answers clicks only once it faces the visitor. */
+.flip-card[data-flipped="true"][data-turn="hover"] .flip-back {
+  transition-delay: 0.45s;
+}
+.flip-card[data-flipped="true"] .flip-front {
+  visibility: hidden;
+  transition: visibility 0s linear 0.35s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner,
+  .flip-card[data-flipped="true"] .flip-inner,
+  .flip-back {
+    transform: none;
+  }
+  .flip-back,
+  .flip-card[data-flipped="true"] .flip-front {
+    transition: none;
+  }
+  .flip-card[data-flipped="true"] .flip-back {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The homepage opening (components/home/RestHero).                    */
+/* ------------------------------------------------------------------ */
+/* The photograph's placeholder: tiny, so the browser's own smoothing is the blur. */
+.hero-first-light {
   background: var(--wide) var(--position) / cover no-repeat;
 }
 @media (max-aspect-ratio: 4/5) {
-  .film-first-light {
+  .hero-first-light {
     background-image: var(--portrait);
-    background-position: 50% 50%;
+    background-position: 50% 30%;
   }
 }
-.film-shade {
-  background:
-    linear-gradient(to bottom, color-mix(in oklab, var(--theme-night) 62%, transparent) 0%, color-mix(in oklab, var(--theme-night) 28%, transparent) 15%, transparent 28%),
-    linear-gradient(to top, color-mix(in oklab, var(--theme-night) 66%, transparent) 0%, color-mix(in oklab, var(--theme-night) 38%, transparent) 26%, transparent 56%);
-}
-/* The light opens from the middle of the frame until it becomes the page ground. */
-.film-light {
-  background: radial-gradient(circle at 50% 45%, var(--theme-surface) 0%, var(--theme-surface) 30%, color-mix(in oklab, var(--theme-surface) 60%, transparent) 48%, color-mix(in oklab, var(--theme-surface) 20%, transparent) 64%, transparent 80%);
-  transform-origin: 50% 45%;
-}
-/* Over the forest the line is light with a soft shadow; over the bright dew it is dark with a soft glow. */
-.film-line-light {
-  text-shadow: 0 1px 2px color-mix(in oklab, var(--theme-night) 50%, transparent), 0 4px 28px color-mix(in oklab, var(--theme-night) 70%, transparent);
-}
-.film-line-dark {
-  text-shadow: 0 0 24px color-mix(in oklab, var(--theme-surface) 70%, transparent);
-}
-/* A thin line that drifts down: the only hint to scroll. */
-@media (prefers-reduced-motion: no-preference) {
-  .film-cue {
-    animation: film-cue 2.4s var(--ease-calm) infinite;
-  }
-  .film-line {
-    opacity: 0;
-  }
-}
-@keyframes film-cue {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(200%);
+/* Phones and tall windows: the headline sits over her feet, so the grass deepens beneath it. */
+@media (max-aspect-ratio: 4/5) {
+  .hero-shade {
+    background: linear-gradient(to top, color-mix(in oklab, var(--theme-night) 88%, transparent) 0%, color-mix(in oklab, var(--theme-night) 62%, transparent) 30%, transparent 58%);
   }
 }
 

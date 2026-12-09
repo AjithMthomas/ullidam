@@ -29,41 +29,41 @@ colors:
   danger: "#A4402B"
 typography:
   hero:
-    fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, serif"
     fontSize: "clamp(2.5rem, 1.35rem + 4.6vw, 5.5rem)"
     fontWeight: 500
     lineHeight: 0.98
     letterSpacing: "-0.012em"
   display:
-    fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, serif"
     fontSize: "clamp(2.5rem, 1.75rem + 3.4vw, 4.5rem)"
     fontWeight: 500
     lineHeight: 1.06
     letterSpacing: "-0.022em"
   headline:
-    fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, serif"
     fontSize: "clamp(1.875rem, 1.45rem + 1.9vw, 3rem)"
     fontWeight: 500
     lineHeight: 1.12
     letterSpacing: "-0.018em"
   title:
-    fontFamily: "Funnel Display, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Fraunces, Georgia, serif"
     fontSize: "clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem)"
     fontWeight: 500
     lineHeight: 1.25
     letterSpacing: "-0.01em"
   lead:
-    fontFamily: "Funnel Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(1.0625rem, 1rem + 0.35vw, 1.25rem)"
     fontWeight: 400
     lineHeight: 1.7
   body:
-    fontFamily: "Funnel Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.625
   label:
-    fontFamily: "Funnel Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
     lineHeight: 1.43
@@ -168,7 +168,7 @@ components:
 
 The colours come from the Ullidam Visual Identity (29 November 2026): Deep Forest, Vital Leaf, Soft Alabaster, Meadow Tint, Warm Oat and Deep Slate. It opens on "Here, Now", sharp photographs of a sunlit morning (a forest edge, grass at ground level, a dew drop), filling the whole screen, and everything after it lives on the mist ground, as if that light opened into the page. Density is low on purpose. Each screen carries one focal point, wide margins and short copy, because the reader is often anxious.
 
-Form is soft and generous: big 2rem frames for photographs and cards, pills for every control, hairlines rather than boxes for lists. Titles are set in Funnel Display capitals, which gives the calm palette a firm, modern voice; text is Funnel Sans. Depth comes from tonal steps between mist, paper white and palm, with soft palm-tinted shadows only on things that float or hang. Dark glass appears where text sits over moving footage. A faint film grain sits over the whole page.
+Form is soft and generous: big 2rem frames for photographs and cards, pills for every control, hairlines rather than boxes for lists. Titles are set in Fraunces, light and in sentence case, as in the client's landing design; text is Inter. (The clinician portal keeps Funnel Display and Funnel Sans.) Depth comes from tonal steps between mist, paper white and palm, with soft palm-tinted shadows only on things that float or hang. Dark glass appears where text sits over moving footage. A faint film grain sits over the whole page.
 
 Motion is slow and physical. The homepage film is a scroll-scrubbed scene (GSAP and Lenis); component interactions use Motion springs; cards hang from a rope and swing like pendulums. Reduced motion is a complete version, not a degraded one: the framed still, a short paragraph, and plain lists.
 
@@ -176,7 +176,7 @@ Inner pages (services, therapists, diaspora, internships, awareness, portal) hav
 
 **Key Characteristics:**
 - Soft Alabaster ground (surface) with Deep Forest as the single strong colour; Vital Leaf for the mark and decoration; Warm Oat for dividers.
-- Funnel Display in capitals for hero, display and headline; sentence case for card titles.
+- Fraunces in sentence case for every heading (lighter at large sizes); Inter for text.
 - Rounded frames (2rem), pill buttons, pill nav and pill chips; no square corners on interactive elements.
 - Dark glass only over footage; one frosted capsule header everywhere.
 - Real photographs and footage, art-directed per breakpoint; no illustrations in the first viewport.
@@ -214,10 +214,10 @@ The six colours of the Ullidam Visual Identity, plus shades mixed from them. All
 
 ## Typography
 
-**Display Font:** Funnel Display (with ui-sans-serif, system-ui, sans-serif)
-**Body Font:** Funnel Sans (with ui-sans-serif, system-ui, sans-serif)
+**Display Font:** Fraunces (with Georgia, serif)
+**Body Font:** Inter (with ui-sans-serif, system-ui, sans-serif)
 
-**Character:** One variable family pair, self-hosted through next/font. Funnel Display at weight 500 in capitals gives the calm palette a confident, architectural voice; Funnel Sans keeps text plain and easy to read.
+**Character:** The identity's pair, self-hosted through next/font. Fraunces (weight 340 for large headings, 400 for titles) gives an editorial, unhurried voice; Inter keeps text plain and easy to read.
 
 ### Hierarchy
 - **Hero** (500, clamp 2.5rem to 5.5rem, 0.98): uppercase. The film headline and the closing line only.
@@ -229,7 +229,7 @@ The six colours of the Ullidam Visual Identity, plus shades mixed from them. All
 - **Label** (500, 0.875rem): buttons, nav links, chips, glass-card titles. Small numerals (clocks, step numbers) use tabular figures; clock times are set in Funnel Display.
 
 ### Named Rules
-**The Capitals For Headings Rule.** Hero, display and headline headings are written in sentence case in the source and set uppercase in CSS; titles and body never are.
+**The Sentence Case Rule.** Headings are in sentence case, never set in capitals; small labels may be.
 
 **The Reading Width Rule.** Leads stop at `max-w-xl` to `max-w-2xl`; headings are balanced (`text-balance`) and paragraphs pretty-wrapped.
 
@@ -291,20 +291,20 @@ Calm, round and solid.
 - **Links:** 40px pills, 14px medium. A white pill slides between the hovered or current link (Motion `layoutId`, springSnappy); the lit link turns Deep Forest.
 - **Mobile:** links collapse into a menu below 1024px; the button shortens to "Book".
 
-### The Film Frame (signature)
-Three sharp 3000 px photographs (Pexels 37183183 forest edge in morning sun, 16630712 grass at ground level with the sun rising between trees, 2957860 dew on grass), never compressed video, filling the screen edge to edge with the header floating over it (dark tone: white logo, translucent white glass nav). The landing is minimal: a capitals headline in light text at the bottom left, a Book a session button and one line, over soft deep-green shades only at the top (header) and foot (headline) (film-shade). Scroll moves a camera down to the present moment: a push and tilt toward the grass, a lowering to ground level (focus pull, blur to sharp), a focus pull onto one dew drop, one short centred line per photograph (light over the forest and grass, dark over the dew), then the light (film-light) opens into the page ground. Reduced motion: the still and the lines as one sentence.
+### The Opening (signature)
+Retired 2026-12-09. The opening is now "Restorative Posture" (components/home/RestHero.tsx), option one of the client's landing design: one still photograph of a woman resting on dark grass with white petals and thin leaf-green spiral rings, the header over it in its dark tone, a light Fraunces headline at the bottom left, an alabaster Book a session pill and one line beside it. No scroll animation. Phones get a portrait crop with a deep-green shade under the words.
 
 ### The Steps Collage (signature)
 Three steps on the left with a 2px line that fills in moss as you read; the current step brightens and gets `aria-current`. In the centre, a 4:5 photograph in a 2rem frame cross-fades per step, with a New Leaf icon tile overlapping its left edge and a paper "Example" fragment of the real flow floating off its lower right (float shadow). Facts and the clinician button sit on the right.
 
-### The ID-Card Rope (signature)
-Clinician badges (17.5rem by 30rem, 1.75rem radius, badge shadow) hang from a sagging coir rope on theme-coloured metal clips, each a damped pendulum resting a few degrees off straight. They can be dragged to swing and turned over (a 700ms 3D flip) to a Deep Forest back with how the clinician works. The front carries a faint security print, an arched portrait, the registration number and a barcode drawn from it.
+### The Therapist Cards (signature)
+Retired 2026-12-09 (the hanging cards read as less serious). Therapists are now upright cards (components/home/FacultyCards.tsx): white front with the logo, an arched portrait, name, title, availability and registration number; Deep Forest back with how they work, specialties, languages and two actions. They turn over on hover (mouse), tap or keyboard; under reduced motion the back simply replaces the front. Four across from 1280 px, two by two on tablets, a sideways row on phones.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** take every colour from a `theme.ts` role; add a role there before using a new colour.
-- **Do** set hero, display and headline headings in Funnel Display capitals at weight 500, and card titles in sentence case.
+- **Do** set headings in Fraunces, sentence case.
 - **Do** make every control a pill at least 44px tall (buttons 48px or 56px).
 - **Do** keep the opening minimal and the photograph sharp: one headline, one line, one action, and a shade only where text sits.
 - **Do** use `cubic-bezier(0.22, 1, 0.36, 1)` for CSS transitions and springCalm, springSnappy or springCinematic for Motion; keep GSAP and Lenis for scroll-scrubbed scenes.

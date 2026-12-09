@@ -5,7 +5,7 @@ import { TrackShowcase } from "@/components/home/TrackShowcase";
 import { TriageSection } from "@/components/home/TriageSection";
 import { TrustBento } from "@/components/home/TrustBento";
 import { VoicesAndFaq } from "@/components/home/VoicesAndFaq";
-import { FilmHero } from "@/components/film/FilmHero";
+import { RestHero } from "@/components/home/RestHero";
 
 /**
  * "Kerala Morning" (docs/specs/homepage-redesign.md):
@@ -18,7 +18,7 @@ import { FilmHero } from "@/components/film/FilmHero";
 export default function HomePage() {
   return (
     <>
-      <FilmHero />
+      <RestHero />
       <StepsStory />
       <FacultySection />
 

@@ -7,7 +7,7 @@ import { THERAPISTS } from "@/data/therapists";
 import { whatsappHref } from "@/lib/whatsapp";
 import { FacultyBrowser } from "./FacultyBrowser";
 
-/** The people who will listen: clinician ID badges hanging on a lanyard cord. */
+/** The people who will listen: therapist cards that turn over to show how they work. */
 export function FacultySection() {
   return (
     <Section id="faculty" tone="muted" className="overflow-x-clip">

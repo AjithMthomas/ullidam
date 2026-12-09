@@ -23,7 +23,7 @@ for (const file of (await readdir(DIR)).sort()) {
   if (!/\.(jpe?g|png|webp)$/.test(file) || SKIP.has(file)) continue;
   if (file.startsWith("hero-")) {
     // The homepage opening fills the screen, so it keeps a little more shape.
-    if (file.startsWith("hero-forest-light")) film[`/photos/${file}`] = await uri(`${DIR}/${file}`, file.includes("portrait") ? 20 : 32, 45);
+    if (file.startsWith("hero-rest")) film[`/photos/${file}`] = await uri(`${DIR}/${file}`, file.includes("portrait") ? 20 : 32, 45);
   } else photos[`/photos/${file}`] = await uri(`${DIR}/${file}`, 10, 40);
 }
 
