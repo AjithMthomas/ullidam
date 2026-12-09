@@ -163,7 +163,7 @@ function ReplyBubble() {
       aria-hidden="true"
       animate={reduce ? undefined : { y: [0, -5, 0] }}
       transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-      className="relative z-20 -mb-6 ml-2 flex w-fit items-center gap-3 rounded-[1.75rem] rounded-bl-md bg-surface-raised py-2.5 pr-5 pl-2.5 shadow-card ring-1 ring-line lg:-ml-14"
+      className="relative z-20 -mb-6 ml-2 flex w-fit items-center gap-3 rounded-full bg-surface-raised py-2.5 pr-6 pl-2.5 shadow-card ring-1 ring-line lg:-ml-14"
     >
       <span className="relative size-11 shrink-0 overflow-hidden rounded-full bg-tertiary ring-2 ring-highlight">
         <AnimatePresence initial={false}>

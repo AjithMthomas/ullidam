@@ -7,18 +7,18 @@ import { PHOTOS } from "@/data/photos";
 const PHOTO = PHOTOS.nriHero;
 
 /**
- * The /diaspora opening's picture: a photograph in a tall arch on the white
+ * The /diaspora opening's picture: a photograph in a round frame on the white
  * page, the brand spiral turning slowly behind it (the same spiral as the
- * homepage, centred on the arch and faded before it reaches the words), and
- * `children` (the example chat) leaning in front of the arch's lower corner,
- * clear of her face. Phones stack the arch above the chat. The section around
+ * homepage, centred on the circle and faded before it reaches the words), and
+ * `children` (the example chat) leaning in front of its lower-left edge,
+ * clear of her face. Phones stack the portrait above the chat. The section around
  * it carries the `hero` class so RestHeroMotion can pause the turn off screen
  * and unwind the rings as the page scrolls.
  */
 export function ArchPicture({ children }: { children: ReactNode }) {
   return (
     <div className="relative">
-      <div className="relative mx-auto w-[min(82%,19rem)] lg:absolute lg:top-0 lg:right-0 lg:w-[18rem] xl:-right-10 xl:w-[21rem]">
+      <div className="relative mx-auto w-[min(82%,19rem)] lg:absolute lg:top-0 lg:right-0 lg:w-[19rem] xl:-right-10 xl:w-[22rem]">
         <svg
           viewBox="-1000 -1000 2000 2000"
           aria-hidden="true"
@@ -31,13 +31,13 @@ export function ArchPicture({ children }: { children: ReactNode }) {
             </g>
           </g>
         </svg>
-        <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[2rem] bg-canvas-muted shadow-card lg:aspect-auto lg:h-[24.5rem] xl:h-[28.5rem]">
+        <div className="relative aspect-square overflow-hidden rounded-full bg-canvas-muted shadow-card">
           <PhotoImage
             src={PHOTO.src}
             alt={PHOTO.alt}
             fill
             preload
-            sizes="(min-width: 1280px) 336px, (min-width: 1024px) 288px, 82vw"
+            sizes="(min-width: 1280px) 352px, (min-width: 1024px) 304px, 82vw"
             className="object-cover"
             style={{ objectPosition: PHOTO.position }}
           />
