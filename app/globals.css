@@ -665,13 +665,38 @@ html.lenis {
  * object-fit: cover with the frame's own aspect ratio, so all three stay
  * aligned on every screen. Container units: the section is the container.
  */
-.hero {
+/* The frame holds the photo layers; it is the size container (the section may grow with its words). */
+.hero-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
   container-type: size;
 }
+/* Phones and tall screens, openings with more to say: the photo on top, fading into the words below it. */
+@media (max-aspect-ratio: 4/5) {
+  .hero[data-stack] {
+    height: auto;
+    min-height: 100svh;
+  }
+  .hero[data-stack] .hero-frame {
+    bottom: auto;
+    height: 64svh;
+  }
+  .hero[data-stack] .hero-frame::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 45%;
+    background: linear-gradient(to bottom, transparent, var(--theme-primary));
+  }
+  .hero[data-stack] .hero-shade {
+    display: none;
+  }
+}
 .hero-stage {
-  --ar: 1.7864; /* 1606 x 899 */
-  --px: 0.62;
-  --py: 0.5;
+  --ar: var(--ar-wide);
+  --px: var(--px-wide);
+  --py: var(--py-wide);
   --zoom: 1;
   --zx: var(--zoom-x);
   --sw: max(100cqw, calc(100cqh * var(--ar)));
@@ -698,9 +723,9 @@ html.lenis {
 }
 @media (max-aspect-ratio: 4/5) {
   .hero-stage {
-    --ar: 0.6229; /* the 560 x 899 slice */
+    --ar: var(--ar-tall);
     --px: 0.5;
-    --py: 0.3;
+    --py: var(--py-tall);
     --zx: var(--zoom-x-tall);
     background-image: var(--portrait);
   }

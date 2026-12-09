@@ -26,8 +26,8 @@ export function Header() {
   const [hidden, setHidden] = useState(false);
   const [compact, setCompact] = useState(false);
   const pathname = usePathname();
-  // The homepage opens on a dark photograph: start dark there, so the first paint already matches.
-  const [tone, setTone] = useState<"light" | "dark">(pathname === "/" ? "dark" : "light");
+  // The homepage and /services open on a dark photograph: start dark there, so the first paint already matches.
+  const [tone, setTone] = useState<"light" | "dark">(pathname === "/" || pathname === "/services" ? "dark" : "light");
   const [hovered, setHovered] = useState<string | null>(null);
 
   useEffect(() => {

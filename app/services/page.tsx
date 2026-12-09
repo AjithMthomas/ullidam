@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { LogoStacked } from "@/components/layout/Logo";
+import { SpiralHero } from "@/components/home/SpiralHero";
+import { SCENES } from "@/data/hero-spiral";
 import { Section } from "@/components/layout/Section";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { WhatsAppLogo } from "@/components/ui/BrandIcons";
@@ -30,50 +32,46 @@ const anchor = (track: ServiceTrack) => track.id;
 export default function ServicesPage() {
   return (
     <>
-      {/* 1. A short promise, then a way straight to each track. */}
-      <Section className="pt-28 pb-14 sm:pt-32 md:pb-16 lg:pt-36 lg:pb-20">
-        <Container>
-          <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:justify-between md:gap-12 lg:gap-16">
-            <div className="max-w-2xl motion-safe:animate-rise">
-              <h1 className="font-display text-display text-balance text-brand">Care for whatever you are carrying.</h1>
-              <p className="mt-6 max-w-2xl text-lead text-pretty text-ink-2">
-                Counselling, psychotherapy and psychiatric care for adults and couples. Online, private, in Malayalam and English,
-                by video or audio call.
-              </p>
-            </div>
-            <div className="hidden md:flex md:shrink-0 md:items-center md:justify-center motion-safe:animate-rise">
-              <LogoStacked className="w-48 sm:w-56 lg:w-64 xl:w-72" />
-            </div>
+      {/* 1. A short promise, then a way straight to each track, over option two of the landing design. */}
+      <SpiralHero scene={SCENES.services} label="Our services" stack className="min-h-[44rem]">
+        <Container className="relative flex h-full flex-col justify-end pt-28 pb-14 lg:pb-16 [@media(max-aspect-ratio:4/5)]:h-auto [@media(max-aspect-ratio:4/5)]:pt-[58svh] [@media(max-aspect-ratio:4/5)]:pb-16">
+          <div data-hero-copy className="max-w-2xl">
+            <LogoStacked tone="inverse" className="mb-10 hidden w-36 md:block lg:w-40 motion-safe:animate-settle" />
+            <h1 className="font-display text-display text-balance text-on-brand motion-safe:animate-settle">Care for whatever you are carrying.</h1>
+            <p className="mt-6 max-w-2xl text-lead text-pretty text-on-brand motion-safe:animate-settle [animation-delay:80ms]">
+              Counselling, psychotherapy and psychiatric care for adults and couples. Online, private, in Malayalam and English,
+              by video or audio call.
+            </p>
+            <nav aria-label="Jump to a track" className="mt-10 motion-safe:animate-settle [animation-delay:140ms]">
+              <ul className="flex flex-wrap gap-2.5">
+                {SERVICE_TRACKS.map((track) => (
+                  <li key={track.id}>
+                    <a
+                      href={`#${anchor(track)}`}
+                      className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-on-brand/25 bg-night/35 py-1.5 pr-4.5 pl-1.5 text-[0.9375rem] text-on-brand backdrop-blur-md transition-[border-color,background-color] duration-300 ease-calm hover:border-on-brand/55 hover:bg-night/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-on-dark"
+                    >
+                      <span className="grid size-8 place-items-center rounded-full bg-highlight text-sm font-semibold text-brand">{track.letter}</span>
+                      {track.navLabel}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <p className="mt-6 text-sm text-on-brand-muted">
+              Not sure where you fit?{" "}
+              <a
+                href={whatsappHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-on-brand underline decoration-on-brand/40 underline-offset-4 hover:decoration-on-brand"
+              >
+                Our coordinator will guide you
+              </a>
+              .
+            </p>
           </div>
-          <nav aria-label="Jump to a track" className="mt-10">
-            <ul className="flex flex-wrap gap-2.5">
-              {SERVICE_TRACKS.map((track) => (
-                <li key={track.id}>
-                  <a
-                    href={`#${anchor(track)}`}
-                    className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-line-strong bg-surface-raised py-1.5 pr-4.5 pl-1.5 text-[0.9375rem] text-ink-1 transition-[border-color,background-color] duration-300 ease-calm hover:border-brand/40 hover:bg-canvas-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  >
-                    <span className="grid size-8 place-items-center rounded-full bg-highlight text-sm font-semibold text-brand">{track.letter}</span>
-                    {track.navLabel}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <p className="mt-6 text-sm text-ink-3">
-            Not sure where you fit?{" "}
-            <a
-              href={whatsappHref()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
-            >
-              Our coordinator will guide you
-            </a>
-            .
-          </p>
         </Container>
-      </Section>
+      </SpiralHero>
 
       {/* 2. The difference between the three kinds of care, in plain words. */}
       <Section tone="muted">

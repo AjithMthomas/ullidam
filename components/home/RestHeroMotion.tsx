@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 /**
- * The opening's motion (components/home/RestHero.tsx). At rest the spiral
+ * The spiral openings' motion (components/home/SpiralHero.tsx). At rest the spiral
  * turns slowly (CSS, globals.css .hero-spin), paused whenever the opening is
  * off screen. Scrolling the first screen turns it further, widens it and
  * unwinds it from the centre outwards, while the words lift away: the loop
@@ -34,8 +34,10 @@ export function RestHeroMotion() {
     });
 
     const mm = gsap.matchMedia();
-    mm.add({ motion: MOTION_OK, small: "(max-width: 767px), (max-aspect-ratio: 4/5)" }, (context) => {
-      const { motion, small } = context.conditions as { motion: boolean; small: boolean };
+    mm.add({ motion: MOTION_OK, small: "(max-width: 767px), (max-aspect-ratio: 4/5)", tall: "(max-aspect-ratio: 4/5)" }, (context) => {
+      const { motion, small, tall } = context.conditions as { motion: boolean; small: boolean; tall: boolean };
+      // Stacked openings on tall screens put the words below the photo: they must stay readable while scrolling.
+      const keepCopy = tall && hero.dataset.stack !== undefined;
       if (!motion || !stage || !copy || !length) return;
       // How far the loop turns, widens and unwinds over the first screen of scrolling.
       const move = small ? { turn: -55, grow: 0.4, unwind: 0.3, zoom: 0.03 } : { turn: -110, grow: 0.85, unwind: 0.5, zoom: 0.06 };
@@ -50,6 +52,7 @@ export function RestHeroMotion() {
         });
         hero.style.setProperty("--ring-fade", (1 - 0.65 * e).toFixed(3));
         stage.style.setProperty("--zoom", (1 + move.zoom * e).toFixed(4));
+        if (keepCopy) return;
         const lift = Math.min(1, p / 0.55);
         copy.style.opacity = (1 - lift).toFixed(3);
         copy.style.transform = `translateY(${(-36 * lift).toFixed(1)}px)`;

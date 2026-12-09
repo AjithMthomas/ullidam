@@ -27,4 +27,6 @@ export const PHOTO_BLUR: Readonly<Record<string, string>> = {
 export const FILM_BLUR: Readonly<Record<string, string>> = {
   "/photos/hero-rest-portrait-v2.jpg": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADQBACdASoUACAAPtFWpkyoJKOiMAwBABoJQBibMXcb7Rc2XGCaLAi5gWTwpv1XQAD+8LzKqwt3bENx2oCqwL4J5Q1XXvkOvT2HXfWl7Hb9b8h3qvKuWxfwmVsO2uoB5pFhw2TwCoEdacKI9BDFllEJYKRZ3jVTKOo8G6S0N2LP461LSGJxpzlOAqOu4gYTQqDxty3C7L3PlqxR0/C+TvitJo8PF7+gAAA=",
   "/photos/hero-rest-v2.jpg": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBACdASogABIAPt1UqE0oqKQiMBgMARAbiWcAyJg6+OXzWm7pSUEAgAD+8wIH2TA1+DNPOlYfDNiMCpXjSBvFuS84QAb2yKWt6wsRrVjTTuoC8z9oMZJgAAAAAA==",
+  "/photos/hero-services-portrait.jpg": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABQBQCdASoUACAAPt1gpk4opaMiKA1REBuJYwCw7dwB9EIYBGbbqSFJ+1v2NzgOMWh9iSAA/vRPAekIS1wvFNJPa/lesNvmwswaj28vnuV6c2BxWQt4dIHteMN56l5t1SHMjrmnNOWKisLR/+2+RVO2Da4Iakf0VJAveQCc0mqa0UbxEzylcm0DsUrOl4RrZ4wYSyvvhy6wGs/GL/uhAVD4DJAAAA==",
+  "/photos/hero-services.jpg": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASogABIAPt1WqEyopCQiMBgMARAbiWUtMsNBAZ8tmFjIBfsDRAQ4AP7wh2v8EQZb3+DYw/dqwjan1pViMOKtXEP4lJCVDFpqHqmokBCVOKNVtkPkBUIHDYDE59MKFmOw/dQHJFa2NCdSpsjjftJYxqztnLaFRIDg9QKLWaMAAAA=",
 };
