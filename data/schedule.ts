@@ -32,7 +32,6 @@ export const shiftOfTime = (time: string): Shift | undefined => SHIFT_ORDER.find
 
 /** Sample patterns: the public fallback when the portal's records aren't connected, and the seed for local data. */
 export const SAMPLE_WEEKLY: Record<string, WeeklySchedule> = {
-  "aswathi-usha-raman": { 1: ["morning", "evening"], 2: ["evening"], 3: ["morning", "afternoon"], 5: ["evening"], 6: ["morning"] },
   "ananya-menon": { 1: ["morning", "evening"], 2: ["evening"], 3: ["morning", "afternoon"], 5: ["evening"], 6: ["morning"] },
   "akash-mohan": { 1: ["afternoon", "evening"], 3: ["evening"], 4: ["afternoon", "evening"], 6: ["morning", "afternoon"] },
   "sneha-varghese": { 2: ["evening"], 4: ["evening"], 5: ["afternoon", "evening"], 0: ["morning"] },

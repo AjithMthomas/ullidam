@@ -50,11 +50,6 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: "/therapists/dr-ananya-menon",
-        destination: "/therapists/dr-aswathi-usha-raman",
-        permanent: true,
-      },
       // Divorce support is part of couple and relationship counselling.
       { source: "/services/divorce", destination: "/services/couples#separation", permanent: true },
     ];

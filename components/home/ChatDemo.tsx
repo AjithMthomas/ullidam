@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 const MESSAGES = [
-  { from: "you", text: "Hello Ullidam, I would like a session with Dr. Aswathi Usha Raman." },
+  { from: "you", text: "Hello Ullidam, I would like a session with Dr. Ananya Menon." },
   { from: "coordinator", text: "Of course. Which two times suit you best?" },
   { from: "you", text: "Thursday 4:00 PM, or Friday 11:00 AM as a backup." },
   { from: "coordinator", text: "Thursday at 4:00 PM is confirmed. Your private video link will follow." },

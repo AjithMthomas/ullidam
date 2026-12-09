@@ -29,8 +29,8 @@ export const SCENES = {
   /** Homepage, option one: resting on the grass. Centred on the hand over her middle. */
   home: {
     photo: {
-      src: "/photos/hero-rest-v2.jpg",
-      portraitSrc: "/photos/hero-rest-portrait-v2.jpg",
+      src: "/photos/hero-rest-v3.jpg",
+      portraitSrc: "/photos/hero-rest-portrait-v3.jpg",
       alt: "A woman lies at rest on dark green grass, eyes closed, one hand over her middle, white petals scattered around her.",
     },
     figure: { src: "/photos/hero-rest-figure.png", x: 979, y: 139, width: 480, height: 692 },
