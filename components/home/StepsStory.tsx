@@ -140,7 +140,7 @@ export function StepsStory() {
   const step = STEPS[current];
 
   return (
-    <section aria-label="How it works: three steps to your first session" className="bg-canvas">
+    <section id="how-it-works" aria-label="How it works: three steps to your first session" className="scroll-mt-0 bg-canvas">
       {/* Desktop with motion: the compact stage stays in view through the three steps. */}
       <div ref={track} className="relative hidden h-[280svh] lg:motion-safe:block">
         <div className="sticky top-0 isolate flex h-svh flex-col justify-center pt-20">

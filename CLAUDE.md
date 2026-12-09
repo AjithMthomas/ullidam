@@ -126,7 +126,7 @@ npm start
 - **The user's direct instructions override both.** Standing directives from the user (2026-11-23), which override sections 3B, 5B and 5C above:
   - **Zero-Price:** no prices, currency figures or currency switchers anywhere. Show the care format and length instead (`data/session.ts`).
   - **English-only:** no Malayalam script in the rendered page and no Malayalam fonts. Saying in English that sessions are offered in Malayalam is fine.
-  - **2026-12-09:** the homepage opens with "Restorative Posture" (`components/home/RestHero.tsx`), option one of the client's landing design: one still photograph, no scroll animation (the scroll film is retired). The therapist section uses upright cards that turn over (`components/home/FacultyCards.tsx`), not hanging ID cards, directly before the four tracks.
+  - **2026-12-09:** the homepage opens with "Restorative Posture" (`components/home/RestHero.tsx`), option one of the client's landing design: one photograph, with the green spiral drawn as a vector that turns slowly at rest and widens and unwinds as you scroll into the next section (`components/home/RestHeroMotion.tsx`; no pinning; the old scroll film is retired). The therapist section uses upright cards that turn over (`components/home/FacultyCards.tsx`), not hanging ID cards, directly before the four tracks.
   - **2026-12-09:** public pages use Fraunces for headings (sentence case, not capitals) and Inter for text; the clinician portal keeps Funnel Display and Funnel Sans. Logos come only from the official bundle (`components/layout/logo-paths.ts`).
   - Photographs come from `data/photos.ts` (files in `public/photos`).
   - **Mobile is equal priority (2026-11-24):** most visitors will come on phones. Every page, image and animation must look as sharp and considered on a phone (check at 390 x 844) as on desktop. Full-screen photos get art-directed portrait crops cut from the full-resolution original (never a stretched slice of a landscape photo); camera moves and zooms are gentler on small screens; UI work is not done until it has been checked on a phone as well as on desktop.
@@ -144,7 +144,7 @@ npm start
 - Before calling UI work done, critique it against the design skills (Impeccable's design hook runs automatically after each edit).
 
 ### D. Motion
-- **GSAP + Lenis**: scroll-driven scenes only (the homepage film).
+- **GSAP + Lenis**: scroll-driven scenes only (the homepage spiral).
 - **Motion** (`motion/react`): component interactions, using the spring presets in `lib/motion.ts` (`springCalm`, `springSnappy`, `springCinematic`).
 - Every animation respects `prefers-reduced-motion` (`<MotionProvider>` in the root layout handles Motion; GSAP code checks `MOTION_OK`).
 

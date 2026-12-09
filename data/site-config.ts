@@ -36,13 +36,14 @@ export const siteConfig = {
     number: "9633 677 877",
   },
   /**
-   * Social profiles for the floating contact icons. Placeholders until the
-   * practice shares its real pages: set NEXT_PUBLIC_INSTAGRAM_URL and
-   * NEXT_PUBLIC_LINKEDIN_URL (or edit here). The fallbacks open each site's
+   * Social profiles for the floating contact icons. Instagram is the brand's
+   * own account; LinkedIn stays a placeholder until shared. NEXT_PUBLIC_INSTAGRAM_URL and
+   * NEXT_PUBLIC_LINKEDIN_URL override them. The LinkedIn fallback opens the site's
    * home page, never someone else's account.
    */
   social: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/",
+    // The brand's own account (2026-12-09), without the share-tracking code the app adds to copied links.
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/ullid.am/",
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/",
   },
   confidentialityPromise:

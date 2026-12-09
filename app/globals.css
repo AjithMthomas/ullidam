@@ -660,14 +660,85 @@ html.lenis {
 /* ------------------------------------------------------------------ */
 /* The homepage opening (components/home/RestHero).                    */
 /* ------------------------------------------------------------------ */
-/* The photograph's placeholder: tiny, so the browser's own smoothing is the blur. */
-.hero-first-light {
-  background: var(--wide) var(--position) / cover no-repeat;
+/*
+ * One stage for every layer (photo, rings, her cut-out), sized and placed like
+ * object-fit: cover with the frame's own aspect ratio, so all three stay
+ * aligned on every screen. Container units: the section is the container.
+ */
+.hero {
+  container-type: size;
+}
+.hero-stage {
+  --ar: 1.7864; /* 1606 x 899 */
+  --px: 0.62;
+  --py: 0.5;
+  --zoom: 1;
+  --zx: var(--zoom-x);
+  --sw: max(100cqw, calc(100cqh * var(--ar)));
+  --sh: max(100cqh, calc(100cqw / var(--ar)));
+  position: absolute;
+  width: var(--sw);
+  height: var(--sh);
+  left: calc((100cqw - var(--sw)) * var(--px));
+  top: calc((100cqh - var(--sh)) * var(--py));
+  transform: scale(var(--zoom));
+  transform-origin: var(--zx) var(--zoom-y);
+  /* the photo's tiny placeholder, until it arrives */
+  background: var(--wide) center / cover no-repeat;
+}
+.hero-figure {
+  position: absolute;
+  left: var(--fig-x);
+  top: var(--fig-y);
+  width: var(--fig-w);
+  height: var(--fig-h);
+}
+.hero-rings-tall {
+  display: none;
 }
 @media (max-aspect-ratio: 4/5) {
-  .hero-first-light {
+  .hero-stage {
+    --ar: 0.6229; /* the 560 x 899 slice */
+    --px: 0.5;
+    --py: 0.3;
+    --zx: var(--zoom-x-tall);
     background-image: var(--portrait);
-    background-position: 50% 30%;
+  }
+  .hero-figure {
+    left: var(--fig-x-tall);
+    width: var(--fig-w-tall);
+  }
+  .hero-rings-wide {
+    display: none;
+  }
+  .hero-rings-tall {
+    display: block;
+  }
+}
+/* The rings: Vital Leaf, a fine line over a faint halo, as in the design. */
+.hero-ring {
+  stroke: var(--theme-leaf);
+  opacity: calc(0.92 * var(--ring-fade, 1));
+}
+.hero-ring-halo {
+  stroke: var(--theme-leaf);
+  opacity: calc(0.07 * var(--ring-fade, 1));
+}
+/* At rest the spiral turns about her centre once every three minutes; the turn flows outward. */
+.hero-spin {
+  animation: hero-spin 180s linear infinite;
+}
+.hero[data-still="true"] .hero-spin {
+  animation-play-state: paused;
+}
+@keyframes hero-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-spin {
+    animation: none;
   }
 }
 /* Phones and tall windows: the headline sits over her feet, so the grass deepens beneath it. */
