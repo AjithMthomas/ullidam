@@ -2,6 +2,7 @@ import type { Metadata, Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
+import { ArchPicture } from "@/components/diaspora/ArchHero";
 import { ChatPhone } from "@/components/diaspora/ChatPhone";
 import { DiasporaClock } from "@/components/diaspora/DiasporaClock";
 import { DiasporaWhatsAppButton } from "@/components/diaspora/DiasporaWhatsAppButton";
@@ -60,10 +61,10 @@ export default function DiasporaPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }} />
 
-      {/* 1. Hero: one promise, one action, the visitor's clock. */}
-      <Section className="pt-28 pb-16 sm:pt-32 md:pb-20 lg:pt-36 lg:pb-24">
-        <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
-          <div className="motion-safe:animate-rise">
+      {/* 1. Hero: one promise, one action, the visitor's clock; on white, her photo in an arch with the turning spiral. */}
+      <Section className="hero relative isolate overflow-hidden bg-surface-raised pt-28 pb-16 sm:pt-32 md:pb-20 lg:pt-36 lg:pb-24">
+        <Container className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
+          <div className="motion-safe:animate-rise lg:pt-10">
             <h1 className="font-display text-display text-balance text-brand">
               Far from home. Never far from someone who understands.
             </h1>
@@ -98,7 +99,9 @@ export default function DiasporaPage() {
               or call your local emergency number.
             </p>
           </div>
-          <ChatPhone />
+          <ArchPicture>
+            <ChatPhone />
+          </ArchPicture>
         </Container>
       </Section>
 

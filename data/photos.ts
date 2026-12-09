@@ -57,7 +57,14 @@ export const PHOTOS = {
     position: "35% 50%",
     pexelsId: 9159663,
   },
-  /** /diaspora hero: 4:5 crop (1600 x 2000) from the 4160 x 6240 original. */
+  /** /diaspora opening, in the arch: 4:5 crop (1440 x 1800) from the 2400 x 3600 original. */
+  nriHero: {
+    src: "/photos/nri-hero.jpg",
+    alt: "A smiling young woman in a striped jumper works on her laptop at a white desk in a bright room.",
+    position: "50% 22%",
+    pexelsId: 6392976,
+  },
+  /** No longer shown: the earlier /diaspora opening. */
   diasporaNight: {
     src: "/photos/diaspora-night-phone.jpg",
     alt: "Hands holding a phone late at night in bed, the screen lit in a dark room.",

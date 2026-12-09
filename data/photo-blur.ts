@@ -5,6 +5,7 @@ export const PHOTO_BLUR: Readonly<Record<string, string>> = {
   "/photos/home-closing.jpg": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoKAA8AA4BaJZgCdAEegecVQGcAAMsHMYeP++zQnqKaRE7rT7bzi1QqLexuOGEENNRLS2Uxn2/MzEvTLGRsAnKcCb1Q28GupUzaqrXfnS9jVJ6XOfc55QAA",
   "/photos/home-journey.jpg": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoKAA0AA4BaJYgCdADb6rd4gAD2InBxFwkBBMqvU6dnqlVxtHzhrveLVfU531JDk5eX1xlPhPCe7BJubwVU9rmjHZSNwtI1gfDU7AAA",
   "/photos/home-trust.jpg": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoKAA8AA4BaJZQCw7D0hp6cEAD+1M54jbj19wbKZ1m6zF+mS6wAMCMKKHet6AMrf386CG96GS3BVxb4LhjqXkNcmga4wbSseoaaPM4AAAA=",
+  "/photos/nri-hero.jpg": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoKAA0AA4BaJYwCw7DdZzB58AAA/rgyEnN50G13CfU3XgnRA+T58jJDy3GLIunKKYDU7okGhwcSTusDw+PY2mIjzP84bs8BA32xSAAA",
   "/photos/page-awareness.jpg": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoKAAcAA4BaJZwAAldnlWoUAAD+4AsC9ouHAXF+xEtW9hnRCmndaZxWpXrx+/o8YAzmgIAA",
   "/photos/page-careers.jpg": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoKAAcAA4BaJZwAAlKPnVgA/u5JQ+qBHiBfd6l2UBu0lDVOnArLhuggSAgAAA==",
   "/photos/page-diaspora.jpg": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoKAAcAA4BaJZQCdAED+dMxkAD8p14CkIoXuhUdMvO91BV9akDqK/CjKIAKAAAA",

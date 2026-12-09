@@ -9,7 +9,8 @@ import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
  * off screen. Scrolling the first screen turns it further, widens it and
  * unwinds it from the centre outwards, while the words lift away: the loop
  * opens and hands the eye to the next section. No pinning; phones get a
- * gentler version; reduced motion gets none of it.
+ * gentler version; reduced motion gets none of it. Openings without a photo
+ * stage or lifting words (the /diaspora arch) only turn and unwind the rings.
  */
 export function RestHeroMotion() {
   const anchor = useRef<HTMLSpanElement>(null);
@@ -38,7 +39,7 @@ export function RestHeroMotion() {
       const { motion, small, tall } = context.conditions as { motion: boolean; small: boolean; tall: boolean };
       // Stacked openings on tall screens put the words below the photo: they must stay readable while scrolling.
       const keepCopy = tall && hero.dataset.stack !== undefined;
-      if (!motion || !stage || !copy || !length) return;
+      if (!motion || !length) return;
       // How far the loop turns, widens and unwinds over the first screen of scrolling.
       const move = small ? { turn: -55, grow: 0.4, unwind: 0.3, zoom: 0.03 } : { turn: -110, grow: 0.85, unwind: 0.5, zoom: 0.06 };
 
@@ -51,8 +52,8 @@ export function RestHeroMotion() {
           ring.style.strokeDashoffset = (-move.unwind * length * e).toFixed(1);
         });
         hero.style.setProperty("--ring-fade", (1 - 0.65 * e).toFixed(3));
-        stage.style.setProperty("--zoom", (1 + move.zoom * e).toFixed(4));
-        if (keepCopy) return;
+        stage?.style.setProperty("--zoom", (1 + move.zoom * e).toFixed(4));
+        if (keepCopy || !copy) return;
         const lift = Math.min(1, p / 0.55);
         copy.style.opacity = (1 - lift).toFixed(3);
         copy.style.transform = `translateY(${(-36 * lift).toFixed(1)}px)`;
@@ -69,6 +70,7 @@ export function RestHeroMotion() {
       });
       return () => {
         apply(0);
+        if (!copy) return;
         copy.style.opacity = "";
         copy.style.transform = "";
       };

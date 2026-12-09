@@ -749,6 +749,19 @@ html.lenis {
   stroke: var(--theme-leaf);
   opacity: calc(0.07 * var(--ring-fade, 1));
 }
+/* The /diaspora arch on white: lighter rings that fade out before the words (above on phones, to the left on desktop). */
+.nri-rings {
+  mask-image: radial-gradient(closest-side, #000 40%, transparent 100%), linear-gradient(to bottom, transparent 6%, #000 32%);
+  mask-composite: intersect;
+}
+.nri-rings .hero-ring {
+  opacity: calc(0.75 * var(--ring-fade, 1));
+}
+@media (min-width: 64rem) {
+  .nri-rings {
+    mask-image: radial-gradient(closest-side, #000 40%, transparent 100%), linear-gradient(to right, transparent 12%, #000 42%);
+  }
+}
 /* At rest the spiral turns about her centre once every three minutes; the turn flows outward. */
 .hero-spin {
   animation: hero-spin 180s linear infinite;
